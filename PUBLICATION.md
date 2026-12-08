@@ -4,6 +4,8 @@
 
 2026-12-08 [GitHub 공개 저장소](https://github.com/J-denics/ai-agent-portfolio)에 업로드했습니다. 비로그인 상태에서 README와 수정 후 시연 이미지가 표시되는 것을 확인했습니다. RFP 코드는 기존 공개 저장소의 고정 커밋으로 연결했습니다. [첫 공개 커밋과 확인 기록](projects/evidence/github-publication.json)
 
+2026-12-08 RFP 시연을 추가했습니다. 최신 개선 코드는 RFP 저장소의 `improve/function-level-relations` 브랜치에 공개했고, 포트폴리오는 고정 커밋으로 연결합니다. 메인 README·시연 문서와 이미지 4장의 비로그인 표시, 코드·검증 원본 링크를 확인했습니다. [RFP 공개 확인 기록](projects/evidence/rfp-publication-check.json)
+
 ## 읽는 순서
 
 | 목적 | 문서·자료 |

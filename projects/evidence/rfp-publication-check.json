@@ -14,6 +14,22 @@
     "private_path_or_secret_pattern_findings": 0
   },
   "regression_tests": "No application source changed for portfolio packaging. Prior frozen-code validation recorded 195 passed.",
-  "publication_status": "local_checks_complete",
-  "notion_saved": false
+  "publication_status": "published_and_verified",
+  "notion_saved": false,
+  "published_content_commit": "52c74af5e2a158990879fa69808514bb1d75d671",
+  "rfp_source_commit": "4eaf5906b09aae1889c7232327dae572ec2d9ff3",
+  "rfp_source_branch": "improve/function-level-relations",
+  "rfp_main_merged": false,
+  "public_verification": {
+    "anonymous_browser": true,
+    "readme_demo_link": true,
+    "readme_demo_image_loaded": true,
+    "demo_images_loaded": 4,
+    "all_demo_image_natural_widths": 1280,
+    "pinned_rfp_guide_readable": true,
+    "pinned_30_case_review_readable": true,
+    "github_tree_blob_ids_match_local": 12
+  },
+  "diff_check_command": "git -c core.whitespace=cr-at-eol diff --check",
+  "subsequent_change": "Publication record and one Markdown emphasis rendering fix; application and demo outputs unchanged."
 }
