@@ -19,7 +19,19 @@
   "published_content_commit": "52c74af5e2a158990879fa69808514bb1d75d671",
   "rfp_source_commit": "4eaf5906b09aae1889c7232327dae572ec2d9ff3",
   "rfp_source_branch": "improve/function-level-relations",
-  "rfp_main_merged": false,
+  "rfp_main_merged": true,
+  "rfp_main_integration": {
+    "pull_request": "https://github.com/J-denics/enterprise-work-assistant/pull/5",
+    "merged_at": "2026-12-08T07:44:25Z",
+    "merge_commit": "2c741247f5ef613136b5ce03bf536934afe8c490",
+    "tested_head": "edae894f5edd0e44dbdb95881e59d54e1e11dcad",
+    "merge_method": "merge",
+    "regression_tests_passed": 195,
+    "test_command": "python -B -m unittest discover -s tests",
+    "github_required_checks": [],
+    "local_main_synced": true,
+    "quality_limits_unchanged": true
+  },
   "public_verification": {
     "anonymous_browser": true,
     "readme_demo_link": true,
