@@ -1,0 +1,797 @@
+{
+  "schema_version": "portfolio-rfp-evidence-extract-v1",
+  "reviewed_on": "2026-12-07",
+  "new_gpu_run": false,
+  "scope": "Selected values extracted from local archived experiment records; not an independent reproduction or unseen final evaluation.",
+  "sources": [
+    {
+      "id": "S11",
+      "relative_path": "S11_최신 라벨 재학습과 동일 조건 모델 비교/comparison.json",
+      "sha256": "42c72a629c15ba75a8b794a4a94da0ddd9b772fc0e3180425b2e00067827f57e",
+      "bytes": 15089
+    },
+    {
+      "id": "S12-val",
+      "relative_path": "S12_빠른 판정 모드 속도 측정/val/performance.json",
+      "sha256": "441baf63c73f11647eb72c5c7258725cffad78f4248e7ffb77220c7d21710037",
+      "bytes": 13123
+    },
+    {
+      "id": "S12-test",
+      "relative_path": "S12_빠른 판정 모드 속도 측정/test/performance.json",
+      "sha256": "ff2ce65bee9ee2b2dd2c97e2433c853c0a9d8e6489dd9dc25dbda231cfcedb5c",
+      "bytes": 15053
+    },
+    {
+      "id": "S13-384",
+      "relative_path": "S13_화면 속도·출력 길이 시험/ui_latest_model_diagnostic_384.json",
+      "sha256": "67a34686f49bd9dd67dc6b83c9f16c39871b3f51cff0555496a076c8e0dfba55",
+      "bytes": 36104
+    },
+    {
+      "id": "S13-768",
+      "relative_path": "S13_화면 속도·출력 길이 시험/ui_latest_model_smoke.json",
+      "sha256": "2f093553ca1518fe1163735930c7fbe5c106c09b80e98c2d39262b32971782cc",
+      "bytes": 37794
+    },
+    {
+      "id": "S19-report",
+      "relative_path": "S19_미채택 실험 및 병합 예비 실험/comparison_report.json",
+      "sha256": "569e3bdc7b773019f2c920db61d13bb3f78c5d1bef22f6bf85a87425f4888670",
+      "bytes": 21903
+    },
+    {
+      "id": "S19-review",
+      "relative_path": "S19_미채택 실험 및 병합 예비 실험/검토결과.txt",
+      "sha256": "046ed87ae3d9eddbda1049bcfd2f254be7c9429ee2a75ac7f6da26bbac633538",
+      "bytes": 2963
+    },
+    {
+      "id": "S20-review",
+      "relative_path": "S20_병합 판정 변화 원문 검토/changed_pair_review.json",
+      "sha256": "5951dee5b8aee5b79000e254dbf9467d52c7a4feb1285af63bbd56e61439c4e3",
+      "bytes": 12833
+    },
+    {
+      "id": "S21",
+      "relative_path": "S21_병합 최종 실측과 전체 실행/runtime_verification.json",
+      "sha256": "eac6437fa2e195258ed15f199b1da56049a5b0c17b960f6fe7fcf6e5e07ebb75",
+      "bytes": 9266
+    },
+    {
+      "id": "S22-package",
+      "relative_path": "S22_업데이트·최종 GPU 확인/update_package_verification.json",
+      "sha256": "1fe10c7553cff99123748dff6a0e8bd60c5ab4576ecb0281afb1b101e47319ad",
+      "bytes": 1135
+    },
+    {
+      "id": "S22-smoke",
+      "relative_path": "S22_업데이트·최종 GPU 확인/portable_gpu_smoke.json",
+      "sha256": "dabdc6d7a9b338278ec9cd808237a9bec9f611ee0b9a57242ebfab6fd824eb67",
+      "bytes": 649
+    }
+  ],
+  "inspected_package_code": [
+    {
+      "relative_path": "src/inference.py",
+      "sha256": "20d3ec5d89b052f4b37a33090d044c15ab8af3f321be05b7bda29bf7b5bb7f35",
+      "bytes": 37341
+    },
+    {
+      "relative_path": "scripts/benchmark_inference_modes.py",
+      "sha256": "8fd05d5a921c544727206b8415a5d3f329a77e35b5eaef93bb51dffe2b6cdac2",
+      "bytes": 13836
+    },
+    {
+      "relative_path": "payload/src/adapter_merging.py",
+      "sha256": "f861ec068ad8cb6bbfd34599e1bcb47dc836486ad1dc315cfc89484f903993c2",
+      "bytes": 6514
+    }
+  ],
+  "hash_checks": {
+    "benchmark_code_matches_S12": true,
+    "merge_payload_matches_S22": true,
+    "current_inference_matches_S12": false,
+    "val_test_implementation_hashes_match": true,
+    "val_test_dataset_hashes_match": true,
+    "val_test_adapter_hashes_match": true
+  },
+  "model_comparison": {
+    "source_id": "S11",
+    "generation": {
+      "do_sample": false,
+      "batch_size": 4,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 384,
+      "seed": 42,
+      "local_files_only": true
+    },
+    "support": {
+      "중복": 1,
+      "유사·관련": 2,
+      "무관": 15
+    },
+    "models": {
+      "base": {
+        "metrics": {
+          "total": 18,
+          "valid": 13,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.7111111111111111,
+          "complete": false,
+          "errors": [
+            "CASE-061",
+            "CASE-069",
+            "CASE-070",
+            "CASE-071",
+            "CASE-090"
+          ]
+        },
+        "inference_seconds": 39.45
+      },
+      "previous": {
+        "metrics": {
+          "total": 18,
+          "valid": 18,
+          "accuracy": 0.9444444444444444,
+          "macro_f1": 0.9218390804597701,
+          "complete": true,
+          "errors": []
+        },
+        "inference_seconds": 58.127
+      },
+      "current": {
+        "metrics": {
+          "total": 18,
+          "valid": 18,
+          "accuracy": 0.9444444444444444,
+          "macro_f1": 0.9218390804597701,
+          "complete": true,
+          "errors": []
+        },
+        "inference_seconds": 126.096
+      }
+    }
+  },
+  "early_stopping": {
+    "val": {
+      "count": 9,
+      "support": {
+        "중복": 1,
+        "유사·관련": 3,
+        "무관": 5
+      },
+      "dataset_sha256": "731d1f9ca0b87e2da27be417ab224abfd94831b15d8f36b5246c11b1a0ca4d5b",
+      "adapter_weights_sha256": "7ce47e934985608ddc120b621edff9cefaeaf248e6fbc6a34234365fd72bd7c2",
+      "implementation_sha256": {
+        "inference.py": "f22fe5defbf8c3bc4849fd846760282fc866a3d826cb94402bdc33a99234aca8",
+        "benchmark_inference_modes.py": "8fd05d5a921c544727206b8415a5d3f329a77e35b5eaef93bb51dffe2b6cdac2"
+      },
+      "settings": {
+        "do_sample": false,
+        "batch_size": 4,
+        "max_input_tokens": 4096,
+        "max_new_tokens": 768,
+        "relation_max_new_tokens": 32,
+        "local_files_only": true,
+        "full_repeats": 1,
+        "fast_repeats": 3,
+        "warmup_case_id": "CASE-001",
+        "warmup_split": "train",
+        "warmup_modes": [
+          "full",
+          "fast"
+        ],
+        "phase_order": [
+          "full",
+          "fast"
+        ],
+        "timing": "CUDA synchronized, excludes model loading, warmup and file serialization"
+      },
+      "labels_identical": true,
+      "speedup": 14.591028454890836,
+      "modes": {
+        "full": {
+          "median_seconds": 26.664944,
+          "metrics": {
+            "total": 9,
+            "valid": 9,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.45714285714285713,
+            "complete": true,
+            "errors": []
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "seconds": 26.664944,
+              "output_tokens_total": 1540,
+              "output_tokens_mean": 171.11111111111111,
+              "generated_explanations": 9,
+              "omitted_explanations": 0,
+              "fallback_cases": [],
+              "peak_cuda_allocated_gib": 3.871
+            }
+          ]
+        },
+        "fast": {
+          "median_seconds": 1.827489,
+          "metrics": {
+            "total": 9,
+            "valid": 9,
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.45714285714285713,
+            "complete": true,
+            "errors": []
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "seconds": 1.880171,
+              "output_tokens_total": 75,
+              "output_tokens_mean": 8.333333333333334,
+              "generated_explanations": 0,
+              "omitted_explanations": 9,
+              "fallback_cases": [],
+              "peak_cuda_allocated_gib": 3.871
+            },
+            {
+              "repeat": 2,
+              "seconds": 1.827489,
+              "output_tokens_total": 75,
+              "output_tokens_mean": 8.333333333333334,
+              "generated_explanations": 0,
+              "omitted_explanations": 9,
+              "fallback_cases": [],
+              "peak_cuda_allocated_gib": 3.871
+            },
+            {
+              "repeat": 3,
+              "seconds": 1.798307,
+              "output_tokens_total": 75,
+              "output_tokens_mean": 8.333333333333334,
+              "generated_explanations": 0,
+              "omitted_explanations": 9,
+              "fallback_cases": [],
+              "peak_cuda_allocated_gib": 3.871
+            }
+          ]
+        }
+      }
+    },
+    "test": {
+      "count": 18,
+      "support": {
+        "중복": 1,
+        "유사·관련": 2,
+        "무관": 15
+      },
+      "dataset_sha256": "731d1f9ca0b87e2da27be417ab224abfd94831b15d8f36b5246c11b1a0ca4d5b",
+      "adapter_weights_sha256": "7ce47e934985608ddc120b621edff9cefaeaf248e6fbc6a34234365fd72bd7c2",
+      "implementation_sha256": {
+        "inference.py": "f22fe5defbf8c3bc4849fd846760282fc866a3d826cb94402bdc33a99234aca8",
+        "benchmark_inference_modes.py": "8fd05d5a921c544727206b8415a5d3f329a77e35b5eaef93bb51dffe2b6cdac2"
+      },
+      "settings": {
+        "do_sample": false,
+        "batch_size": 4,
+        "max_input_tokens": 4096,
+        "max_new_tokens": 768,
+        "relation_max_new_tokens": 32,
+        "local_files_only": true,
+        "full_repeats": 1,
+        "fast_repeats": 3,
+        "warmup_case_id": "CASE-001",
+        "warmup_split": "train",
+        "warmup_modes": [
+          "full",
+          "fast"
+        ],
+        "phase_order": [
+          "full",
+          "fast"
+        ],
+        "timing": "CUDA synchronized, excludes model loading, warmup and file serialization"
+      },
+      "labels_identical": true,
+      "speedup": 15.233711689242627,
+      "modes": {
+        "full": {
+          "median_seconds": 51.429163,
+          "metrics": {
+            "total": 18,
+            "valid": 18,
+            "accuracy": 0.9444444444444444,
+            "macro_f1": 0.9218390804597701,
+            "complete": true,
+            "errors": []
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "seconds": 51.429163,
+              "output_tokens_total": 3401,
+              "output_tokens_mean": 188.94444444444446,
+              "generated_explanations": 18,
+              "omitted_explanations": 0,
+              "fallback_cases": [],
+              "peak_cuda_allocated_gib": 4.08
+            }
+          ]
+        },
+        "fast": {
+          "median_seconds": 3.37601,
+          "metrics": {
+            "total": 18,
+            "valid": 18,
+            "accuracy": 0.9444444444444444,
+            "macro_f1": 0.9218390804597701,
+            "complete": true,
+            "errors": []
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "seconds": 3.324934,
+              "output_tokens_total": 135,
+              "output_tokens_mean": 7.5,
+              "generated_explanations": 0,
+              "omitted_explanations": 18,
+              "fallback_cases": [],
+              "peak_cuda_allocated_gib": 4.08
+            },
+            {
+              "repeat": 2,
+              "seconds": 3.385049,
+              "output_tokens_total": 135,
+              "output_tokens_mean": 7.5,
+              "generated_explanations": 0,
+              "omitted_explanations": 18,
+              "fallback_cases": [],
+              "peak_cuda_allocated_gib": 4.08
+            },
+            {
+              "repeat": 3,
+              "seconds": 3.37601,
+              "output_tokens_total": 135,
+              "output_tokens_mean": 7.5,
+              "generated_explanations": 0,
+              "omitted_explanations": 18,
+              "fallback_cases": [],
+              "peak_cuda_allocated_gib": 4.08
+            }
+          ]
+        }
+      }
+    }
+  },
+  "output_limit": {
+    "source_ids": [
+      "S13-384",
+      "S13-768"
+    ],
+    "scope": "Real latest GPU model through Streamlit AppTest; parser mocked with 3 previously verified PDF requirements",
+    "runs": [
+      {
+        "max_new_tokens": 384,
+        "stats": {
+          "requirement_count": 3,
+          "pair_count": 3,
+          "successful_pairs": 2,
+          "failed_pairs": 1,
+          "group_count": 2,
+          "elapsed_seconds": 45.664
+        },
+        "pair_errors": [
+          {
+            "status": "error",
+            "error": "출력이 토큰 상한에 도달했습니다. 출력 토큰 제한을 늘려주세요.",
+            "output_tokens": 384
+          },
+          {
+            "status": "ok",
+            "error": "",
+            "output_tokens": 188
+          },
+          {
+            "status": "ok",
+            "error": "",
+            "output_tokens": 252
+          }
+        ]
+      },
+      {
+        "max_new_tokens": 768,
+        "stats": {
+          "requirement_count": 3,
+          "pair_count": 3,
+          "successful_pairs": 3,
+          "failed_pairs": 0,
+          "group_count": 1,
+          "elapsed_seconds": 49.376
+        },
+        "pair_errors": [
+          {
+            "status": "ok",
+            "error": "",
+            "output_tokens": 407
+          },
+          {
+            "status": "ok",
+            "error": "",
+            "output_tokens": 188
+          },
+          {
+            "status": "ok",
+            "error": "",
+            "output_tokens": 252
+          }
+        ]
+      }
+    ]
+  },
+  "rejected_stopping_optimization": {
+    "source_ids": [
+      "S19-report",
+      "S19-review"
+    ],
+    "method": {
+      "shared_model_weights": true,
+      "max_new_tokens": 384,
+      "batch_sizes": [
+        1,
+        4
+      ],
+      "repeats": 2,
+      "order": "repeat 1 baseline then optimized; repeat 2 optimized then baseline",
+      "warmup": "first batch immediately before every measured run; excluded from timing",
+      "timing": "CUDA synchronize before and after every run; model loading and group summaries excluded",
+      "accuracy": "failed predictions count as incorrect; only val and test have gold labels",
+      "scope": "observed sample and local GPU only; not a guarantee for other documents or devices"
+    },
+    "summaries": [
+      {
+        "dataset": "document32",
+        "batch_size": 1,
+        "median_seconds": {
+          "baseline": 16.29004910000367,
+          "optimized": 16.00006140000187
+        },
+        "speedup": 1.01812416169864,
+        "all_repeats_exact_match": true,
+        "all_repeats_label_status_match": true
+      },
+      {
+        "dataset": "document32",
+        "batch_size": 4,
+        "median_seconds": {
+          "baseline": 7.848455349972937,
+          "optimized": 7.7150617000006605
+        },
+        "speedup": 1.0172900302239016,
+        "all_repeats_exact_match": true,
+        "all_repeats_label_status_match": true
+      },
+      {
+        "dataset": "val",
+        "batch_size": 1,
+        "median_seconds": {
+          "baseline": 4.0975499999767635,
+          "optimized": 4.080703999992693
+        },
+        "speedup": 1.0041282092462724,
+        "all_repeats_exact_match": true,
+        "all_repeats_label_status_match": true
+      },
+      {
+        "dataset": "val",
+        "batch_size": 4,
+        "median_seconds": {
+          "baseline": 1.948465049994411,
+          "optimized": 1.9520215499796905
+        },
+        "speedup": 0.9981780426628402,
+        "all_repeats_exact_match": true,
+        "all_repeats_label_status_match": true
+      },
+      {
+        "dataset": "test",
+        "batch_size": 1,
+        "median_seconds": {
+          "baseline": 7.6149650500155985,
+          "optimized": 8.040487250022124
+        },
+        "speedup": 0.9470775605041405,
+        "all_repeats_exact_match": true,
+        "all_repeats_label_status_match": true
+      },
+      {
+        "dataset": "test",
+        "batch_size": 4,
+        "median_seconds": {
+          "baseline": 3.4919179000135045,
+          "optimized": 3.4218697499891277
+        },
+        "speedup": 1.0204707236517694,
+        "all_repeats_exact_match": true,
+        "all_repeats_label_status_match": true
+      }
+    ],
+    "decision": "Not adopted according to the review note; gains small and inconsistent."
+  },
+  "merge_review": {
+    "source_id": "S20-review",
+    "review_type": "assistant semantic review with independent second review; not a team-approved gold dataset",
+    "cases": [
+      {
+        "case_id": "DOC-000441",
+        "batch_size_where_change_observed": 4,
+        "original_label": "유사·관련",
+        "merged_label": "무관",
+        "reviewed_label": "무관",
+        "reason": "테스트 수행 환경·변경승인 요구사항 베이스라인과 기술표준·기술적용계획 및 결과표 작성은 별도 의무. '인수테스트 전'은 결과표 제출 시점이며 같은 테스트 의무라는 근거가 아님."
+      },
+      {
+        "case_id": "DOC-001071",
+        "batch_size_where_change_observed": 4,
+        "original_label": "유사·관련",
+        "merged_label": "무관",
+        "reviewed_label": "무관",
+        "reason": "업무 기능의 설정·적용·테스트와 DB 설계의 행정표준용어·코드 및 LDAP 표준 준수는 별도 의무. 거래처 코드가 행정표준코드라는 내용은 원문에 없음."
+      },
+      {
+        "case_id": "DOC-000126",
+        "batch_size_where_change_observed": 1,
+        "original_label": "유사·관련",
+        "merged_label": "무관",
+        "reviewed_label": "무관",
+        "reason": "전자결제·SMS·검색·공공데이터 외부 연계와 월마감·최종확정 통계 데이터 안정성 유지는 별도 의무. 같은 결제 데이터 흐름이나 동일 관리 대상을 원문에서 명시하지 않음."
+      }
+    ]
+  },
+  "merge_runtime": {
+    "source_id": "S21",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti",
+    "runs": [
+      {
+        "merged": false,
+        "dataset": "document32",
+        "batch_size": 1,
+        "pairs": 32,
+        "seconds_including_merge_restore": 15.452231500006747,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 3.7920594215393066,
+        "peak_reserved_gib": 4.01171875
+      },
+      {
+        "merged": false,
+        "dataset": "document32",
+        "batch_size": 4,
+        "pairs": 32,
+        "seconds_including_merge_restore": 7.509304700011853,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 4.4403486251831055,
+        "peak_reserved_gib": 4.7109375
+      },
+      {
+        "merged": false,
+        "dataset": "val",
+        "batch_size": 1,
+        "pairs": 9,
+        "seconds_including_merge_restore": 4.2280207999865524,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 3.457479476928711,
+        "peak_reserved_gib": 4.7109375,
+        "correct": 6
+      },
+      {
+        "merged": false,
+        "dataset": "val",
+        "batch_size": 4,
+        "pairs": 9,
+        "seconds_including_merge_restore": 1.8878907999605872,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 3.8705759048461914,
+        "peak_reserved_gib": 4.7109375,
+        "correct": 6
+      },
+      {
+        "merged": false,
+        "dataset": "test",
+        "batch_size": 1,
+        "pairs": 18,
+        "seconds_including_merge_restore": 7.4995490000001155,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 3.5641393661499023,
+        "peak_reserved_gib": 4.7421875,
+        "correct": 17
+      },
+      {
+        "merged": false,
+        "dataset": "test",
+        "batch_size": 4,
+        "pairs": 18,
+        "seconds_including_merge_restore": 3.389448999951128,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 4.080148696899414,
+        "peak_reserved_gib": 4.7421875,
+        "correct": 17
+      },
+      {
+        "merged": true,
+        "dataset": "document32",
+        "batch_size": 1,
+        "pairs": 32,
+        "seconds_including_merge_restore": 10.528535999997985,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 3.7920594215393066,
+        "peak_reserved_gib": 4.7421875,
+        "changed_case_ids": [
+          "DOC-000126",
+          "DOC-000441",
+          "DOC-001071"
+        ],
+        "snapshot_gib": 2.625
+      },
+      {
+        "merged": true,
+        "dataset": "document32",
+        "batch_size": 4,
+        "pairs": 32,
+        "seconds_including_merge_restore": 5.26594459998887,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 4.1910810470581055,
+        "peak_reserved_gib": 4.7421875,
+        "changed_case_ids": [
+          "DOC-000441",
+          "DOC-001071"
+        ],
+        "snapshot_gib": 2.625
+      },
+      {
+        "merged": true,
+        "dataset": "val",
+        "batch_size": 1,
+        "pairs": 9,
+        "seconds_including_merge_restore": 3.1780565999797545,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 3.460927963256836,
+        "peak_reserved_gib": 4.7421875,
+        "correct": 6,
+        "changed_case_ids": [],
+        "snapshot_gib": 2.625
+      },
+      {
+        "merged": true,
+        "dataset": "val",
+        "batch_size": 4,
+        "pairs": 9,
+        "seconds_including_merge_restore": 1.8689025999628939,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 3.739129066467285,
+        "peak_reserved_gib": 4.7421875,
+        "correct": 6,
+        "changed_case_ids": [],
+        "snapshot_gib": 2.625
+      },
+      {
+        "merged": true,
+        "dataset": "test",
+        "batch_size": 1,
+        "pairs": 18,
+        "seconds_including_merge_restore": 5.358813799975906,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 3.5640578269958496,
+        "peak_reserved_gib": 4.7421875,
+        "correct": 17,
+        "changed_case_ids": [],
+        "snapshot_gib": 2.625
+      },
+      {
+        "merged": true,
+        "dataset": "test",
+        "batch_size": 4,
+        "pairs": 18,
+        "seconds_including_merge_restore": 2.7929037999711,
+        "errors": 0,
+        "fallbacks": 0,
+        "peak_allocated_gib": 3.9055051803588867,
+        "peak_reserved_gib": 4.7421875,
+        "correct": 17,
+        "changed_case_ids": [],
+        "snapshot_gib": 2.625
+      }
+    ],
+    "full_document": {
+      "requirement_count": 63,
+      "pair_count": 1953,
+      "successful_pairs": 1953,
+      "failed_pairs": 0,
+      "group_count": 20,
+      "pair_inference_seconds": 271.578,
+      "grouping_seconds": 0.002,
+      "summary_seconds": 36.392,
+      "elapsed_seconds": 307.985
+    },
+    "full_document_summary_statuses": {
+      "model_selected": 6,
+      "extractive": 2,
+      "fallback": 12
+    },
+    "all_196_base_weights_exact_after_cycles": true,
+    "all_196_base_weights_exact_after_full_document": true,
+    "fixed_group_summaries_identical": true,
+    "cpu_snapshots_released": true,
+    "source_files": {
+      "src/inference.py": "1b3a5c5c37697bee2af1f36d95b47ee8ffb63ee6a33db330c629250652ee5911",
+      "src/adapter_merging.py": "0dedbdd73e59b6735da214be0d57ef10a2889bfb23d85db4a3634da9294153d6",
+      "src/analysis.py": "d1af11ae40a06fffe2338739215b188038ca349b35622aafe66d8e57ed3205b8",
+      "src/app.py": "ec2cccc3df6a5cc5f12cded4c5fdcaed3103ca0e641ce91fb547aca2cb28a63a"
+    }
+  },
+  "final_patch": {
+    "source_ids": [
+      "S22-package",
+      "S22-smoke"
+    ],
+    "source_files": {
+      "payload/src/adapter_merging.py": "f861ec068ad8cb6bbfd34599e1bcb47dc836486ad1dc315cfc89484f903993c2",
+      "payload/src/analysis.py": "d1af11ae40a06fffe2338739215b188038ca349b35622aafe66d8e57ed3205b8",
+      "payload/src/app.py": "e19e9154c18cfb078cefeb8b47ff0d63fb0dae771ad733802ac655390134dbff",
+      "payload/src/inference.py": "1b3a5c5c37697bee2af1f36d95b47ee8ffb63ee6a33db330c629250652ee5911",
+      "payload/tests/test_adapter_merging.py": "a46066b0a42029548e4f82fcb5f66e34932066a7060c9ab2b44e90c82722794d",
+      "payload/tests/test_app.py": "c2e07981747febec81bb0de1aa78a22a9bc975434f8fee3e5bcdca4b9c127749",
+      "payload/tests/test_merged_execution.py": "431c9664326dff4ae2985502a848180daa28415bfdb3cf204d1e70901f219366"
+    },
+    "historical_unit_tests_passed": 162,
+    "historical_installer_tests_passed": 7,
+    "gpu_smoke": {
+      "status": "ok",
+      "gpu": "NVIDIA GeForce RTX 4070 Ti",
+      "final_package_source_hashes_verified": true,
+      "all_196_base_weights_exact": true,
+      "cpu_snapshots_released": true,
+      "adapter_execution": {
+        "pair_mode": "merged",
+        "summary_mode": "base_model",
+        "base_restore": "exact_cpu_snapshot"
+      },
+      "predictions": [
+        {
+          "case_id": "DOC-000126",
+          "pred_label": "무관",
+          "status": "ok"
+        },
+        {
+          "case_id": "DOC-000441",
+          "pred_label": "무관",
+          "status": "ok"
+        },
+        {
+          "case_id": "DOC-001071",
+          "pred_label": "무관",
+          "status": "ok"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "The same 18 test pairs occur in subsequent optimization experiments.",
+    "Gold labels await team adjudication; the split is not document-held-out.",
+    "Document32 has no gold labels; label changes are not accuracy measurements.",
+    "Current inference source differs from the S12 source hash.",
+    "S21 timing source and S22 final package versions differ.",
+    "Reviewing the local payload does not establish that the running app has applied it."
+  ]
+}

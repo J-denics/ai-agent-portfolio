@@ -1,0 +1,326 @@
+{
+  "client_date_kst": "2026-12-07",
+  "started_at": "2026-12-07T08:45:14.773205+00:00",
+  "finished_at": "2026-12-07T08:45:38.106276+00:00",
+  "python": "3.13.17",
+  "model": "qwen2.5:7b",
+  "mocked": false,
+  "dart_configured": false,
+  "ollama_version": "0.40.12",
+  "source_manifest": {
+    "agent_tools.py": "b05b420d7054dfdba82487e7d2a14e807c49d05aaa8fe35468accb23c20f2f2e",
+    "analyst.py": "53b80cb49a301e4d5e15f2df1dbadcf2a6163763d681767bf19d6b4c05a1cf23",
+    "answer_contract.py": "995cbff59b98792f8a7c1516256307f6939d5a4e5589f3994027a7e968a1fbe5",
+    "check_live.py": "a1d0b30278e877642f0b219289685ded4a8d9ce16e0f5a67822e0c521578b858",
+    "claim_guard.py": "724de26605feaa8637107155c7f0c925b42881df3e9d2b87770b03703e317a78",
+    "conversation.py": "ae7c323413fa4259659a7e3d9ffd2a243a19ba18fc33cbc44b1603ff3561a141",
+    "dart.py": "08571b0b98c582f4460c4c09b8c3df4e38e40e10b1b3476306b1c839b7bb605f",
+    "dialogue.py": "6b3fbde1ac1aeaade56c550c62f5aa2219913bdc7070faf67b06ce6a051983b9",
+    "evidence_contract.py": "2f1dfebdd7fecc41f8f8314a805d33c4bd99855e4f2aa6f1d6c1207c6b6d3a35",
+    "feedback.py": "f980f29a327ec6d153dabd0f21c070cddd97318ee358e7cae508d056ac3c1379",
+    "filing_analysis.py": "ee57c293e3130b824fea172e21614d5bcabd50fe59edf40bad2dd5fdc04b49b7",
+    "filing_documents.py": "9a631f00234381f188ed54284cc5a3575b08401523bf0fc5f38deb8b15c519f1",
+    "filing_revision.py": "72413fd5cf611f1ce0c612530cb0b3c8717b844cf1f89a65ec490cf75fb3dddf",
+    "financials.py": "eac69547002191995b305fa1f8d94a1e4fb9d695c178571e90b8f7a67b59f971",
+    "grounded_pipeline.py": "d35ddf93dae8a83b9e96366d74c7bd0db0913124ad6a118cf5a38a0f9e27ff65",
+    "intent.py": "9d17cb5c1632f27ea96a65c519148e5a3b572a5a05548eb0cd4e038ab9dab365",
+    "market.py": "83292235bd2548c5c5dcc7986c4a9aff2e1bfedd04705aee5839fbde71ef9131",
+    "market_request.py": "62aded977039026d780acb7f0d1f8f70d3fe68534a373bc16d76d4d3d883649c",
+    "network_budget.py": "d63e4fab5164df3b91a14d3eb7da4079c9f1a0e54b89bd689f5cc50f15b1746f",
+    "recovery.py": "f8f204090d2a7a0aeab54bfb11c56c733baa24bafd49fdd68829b7b1ce5108d4",
+    "request_contract.py": "f028c931e69577ef133b6990ef516eec424809901ab4106563f54a0552a7a968",
+    "research.py": "c239883b770553867b1f75f4b099679d01211381f30568a86f5a0b2a8095fab2",
+    "server.py": "6d3dd577debc634ba3af146210c186203e65d167a87bbc9163f25c1d96b9fa02",
+    "trend_research.py": "816b5045efb5bfa06a2e3a21e38d4733d5f54ee4a5cd79eea87b7527641b97ed"
+  },
+  "source_unchanged": true,
+  "scope": "Post-fix live HTTP smoke check: four scripted turns, actual local model and Naver daily prices. Not a held-out accuracy benchmark.",
+  "price_as_of": "2026-12-04",
+  "prior_check": "projects/evidence/stock-live-check.json",
+  "deferred": "DART successful financial/disclosure retrieval: credential validation deferred by user.",
+  "timing_scope": "One run per request, with model warm-up and cache effects; not a performance comparison.",
+  "turns": [
+    {
+      "id": "S1",
+      "question": "삼성전자 최근 주가 흐름을 알려줘. 기준일과 5거래일 수익률, RSI를 포함해줘.",
+      "http_status": 200,
+      "seconds": 10.01,
+      "answer": "삼성전자의 확정 일봉 기준일은 2026-12-04입니다. [1]\n\n삼성전자의 RSI(14)는 46.02로 기준값 50보다 낮습니다; 이 값만으로 매수·매도를 판단할 수는 없습니다. [1]\n\n삼성전자의 기간별 수익률은 5거래일 +6.35%, 20거래일 -1.34%, 60거래일 -29.30%입니다. [1]\n\n2026-12-04 종가 기준으로 삼성전자는 최근 하락 구간에서 단기 반등한 모습입니다. 최근 5거래일은 올랐지만 20거래일 기준으로는 아직 하락한 상태입니다. [1]\n\n삼성전자의 기간별 수익률은 5거래일 +6.35%, 20거래일 -1.34%, 60거래일 -29.30%입니다. 종가는 20일 이동평균 위, 60일 이동평균 아래에 있습니다. [1]",
+      "checks": {
+        "http_200": true,
+        "completed_answer": true,
+        "expected_company": true,
+        "same_session_on_followup": null,
+        "expected_year": null,
+        "only_price_tool": true,
+        "only_price_need": true,
+        "complete_data_answer": true,
+        "date_in_answer": true,
+        "rsi_in_answer": true,
+        "five_day_return_in_answer": true
+      },
+      "mode": "answer",
+      "context": {
+        "symbols": [
+          "005930"
+        ],
+        "requested_market_fields": [
+          "rsi",
+          "returns",
+          "trend"
+        ],
+        "price_only_scope": true
+      },
+      "needs": [
+        "prices"
+      ],
+      "tools_used": [
+        {
+          "name": "market_prices",
+          "arguments": {
+            "symbols": [
+              "005930"
+            ]
+          },
+          "cached": false,
+          "status": "ok"
+        }
+      ],
+      "selected_fact_ids": [
+        "005930:price_date",
+        "005930:rsi",
+        "005930:returns",
+        "005930:trend_summary",
+        "005930:trend_context"
+      ],
+      "validation": {
+        "data_complete": true,
+        "coverage": {
+          "required": [],
+          "missing": [],
+          "complete": true
+        },
+        "fallback_roles": [],
+        "attempts": [],
+        "data_limits": [],
+        "independent_verification": false
+      },
+      "review": "Requested fields and source date present; only the price tool used."
+    },
+    {
+      "id": "S2",
+      "question": "그럼 SK하이닉스는?",
+      "http_status": 200,
+      "seconds": 2.164,
+      "answer": "SK하이닉스의 확정 일봉 기준일은 2026-12-04입니다. [1]\n\nSK하이닉스의 RSI(14)는 51.32로 기준값 50보다 높습니다; 이 값만으로 매수·매도를 판단할 수는 없습니다. [1]\n\nSK하이닉스의 기간별 수익률은 5거래일 +14.13%, 20거래일 +7.82%, 60거래일 -28.88%입니다. [1]\n\n2026-12-04 종가 기준으로 SK하이닉스는 최근 5거래일과 20거래일 모두 오른 모습입니다. 두 기간의 가격 방향은 일치합니다. [1]\n\nSK하이닉스의 기간별 수익률은 5거래일 +14.13%, 20거래일 +7.82%, 60거래일 -28.88%입니다. 종가는 20일 이동평균 위, 60일 이동평균 아래에 있습니다. [1]",
+      "checks": {
+        "http_200": true,
+        "completed_answer": true,
+        "expected_company": true,
+        "same_session_on_followup": true,
+        "expected_year": null,
+        "only_price_tool": true,
+        "only_price_need": true,
+        "complete_data_answer": true,
+        "date_in_answer": true,
+        "rsi_in_answer": true,
+        "five_day_return_in_answer": true
+      },
+      "mode": "answer",
+      "context": {
+        "symbols": [
+          "000660"
+        ],
+        "requested_market_fields": [
+          "rsi",
+          "returns",
+          "trend"
+        ],
+        "price_only_scope": true
+      },
+      "needs": [
+        "prices"
+      ],
+      "tools_used": [
+        {
+          "name": "market_prices",
+          "arguments": {
+            "symbols": [
+              "000660"
+            ]
+          },
+          "cached": false,
+          "status": "ok"
+        }
+      ],
+      "selected_fact_ids": [
+        "000660:price_date",
+        "000660:rsi",
+        "000660:returns",
+        "000660:trend_summary",
+        "000660:trend_context"
+      ],
+      "validation": {
+        "data_complete": true,
+        "coverage": {
+          "required": [],
+          "missing": [],
+          "complete": true
+        },
+        "fallback_roles": [],
+        "attempts": [],
+        "data_limits": [],
+        "independent_verification": false
+      },
+      "review": "Requested fields and source date present; only the price tool used."
+    },
+    {
+      "id": "S3",
+      "question": "그 거래량은 최근 평균과 비교하면 어떤 의미야?",
+      "http_status": 200,
+      "seconds": 8.81,
+      "answer": "해석: SK하이닉스의 마지막 거래일 거래량은 이전 20거래일 평균의 139.99%로 평균보다 많았습니다. 거래량만으로 매수세·매도세의 우위를 알 수는 없습니다. [1]\n\nSK하이닉스의 확정 일봉 기준일은 2026-12-04입니다. [1]\n\nSK하이닉스의 마지막 일봉 거래량은 5,719,607주이며, 이전 20거래일 평균의 139.99% 수준(평균 대비 +39.99%)입니다. [1]",
+      "checks": {
+        "http_200": true,
+        "completed_answer": true,
+        "expected_company": true,
+        "same_session_on_followup": true,
+        "expected_year": null,
+        "only_price_tool": true,
+        "only_price_need": true,
+        "complete_data_answer": true,
+        "date_in_answer": true,
+        "volume_ratio_and_excess_in_answer": true,
+        "no_generic_causal_fallback": true
+      },
+      "mode": "answer",
+      "context": {
+        "symbols": [
+          "000660"
+        ],
+        "requested_market_fields": [
+          "volume"
+        ],
+        "price_only_scope": true
+      },
+      "needs": [
+        "prices"
+      ],
+      "tools_used": [
+        {
+          "name": "market_prices",
+          "arguments": {
+            "symbols": [
+              "000660"
+            ]
+          },
+          "cached": true,
+          "status": "ok"
+        }
+      ],
+      "selected_fact_ids": [
+        "000660:volume_context",
+        "000660:price_date",
+        "000660:volume"
+      ],
+      "validation": {
+        "data_complete": true,
+        "coverage": {
+          "required": [
+            "explanation"
+          ],
+          "missing": [],
+          "complete": true
+        },
+        "fallback_roles": [
+          "explanation"
+        ],
+        "attempts": [
+          {
+            "attempt": 1,
+            "missing_roles": [
+              "explanation"
+            ],
+            "issues": [
+              "거래량을 매수세·매도세 또는 투자자 수급으로 해석할 수 없음: 이는 매수세가 강화되었음을 시사하지만, 거래량만으로 매수세나 매도세의 우위를 단정하기는 어렵습니다."
+            ]
+          },
+          {
+            "attempt": 2,
+            "missing_roles": [
+              "explanation"
+            ],
+            "issues": [
+              "거래량을 매수세·매도세 또는 투자자 수급으로 해석할 수 없음: 그러나 거래량만으로 매수세나 매도세의 우위를 단정하기는 어렵습니다."
+            ]
+          }
+        ],
+        "data_limits": [],
+        "independent_verification": false
+      },
+      "review": "Requested fields and source date present; only the price tool used."
+    },
+    {
+      "id": "S6",
+      "question": "삼성전자 현재 RSI 값과 기준일만 알려줘.",
+      "http_status": 200,
+      "seconds": 2.125,
+      "answer": "삼성전자의 확정 일봉 기준일은 2026-12-04입니다. [1]\n\n삼성전자의 RSI(14)는 46.02로 기준값 50보다 낮습니다; 이 값만으로 매수·매도를 판단할 수는 없습니다. [1]",
+      "checks": {
+        "http_200": true,
+        "completed_answer": true,
+        "expected_company": true,
+        "same_session_on_followup": null,
+        "expected_year": null,
+        "only_price_tool": true,
+        "only_price_need": true,
+        "complete_data_answer": true,
+        "date_in_answer": true,
+        "rsi_in_answer": true,
+        "no_unrequested_trend_summary": true
+      },
+      "mode": "answer",
+      "context": {
+        "symbols": [
+          "005930"
+        ],
+        "requested_market_fields": [
+          "rsi"
+        ],
+        "price_only_scope": true
+      },
+      "needs": [
+        "prices"
+      ],
+      "tools_used": [
+        {
+          "name": "market_prices",
+          "arguments": {
+            "symbols": [
+              "005930"
+            ]
+          },
+          "cached": false,
+          "status": "ok"
+        }
+      ],
+      "selected_fact_ids": [
+        "005930:price_date",
+        "005930:rsi"
+      ],
+      "validation": {
+        "data_complete": true,
+        "coverage": {
+          "required": [],
+          "missing": [],
+          "complete": true
+        },
+        "fallback_roles": [],
+        "attempts": [],
+        "data_limits": [],
+        "independent_verification": false
+      },
+      "review": "Requested fields and source date present; only the price tool used."
+    }
+  ]
+}

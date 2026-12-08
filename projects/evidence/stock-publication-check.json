@@ -1,0 +1,84 @@
+{
+  "reviewed_on": "2026-12-08",
+  "regression_tests": {
+    "verified_on": "2026-12-07",
+    "python": "3.13.17",
+    "scope": "Existing regression tests with external services mocked; no live model/provider evaluation",
+    "tests_run": 471,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 7.451,
+    "blocked_outbound_attempts": 0,
+    "successful": true
+  },
+  "source_snapshot": {
+    "files": 59,
+    "bytes": 1065763,
+    "public_and_original_hashes_verified": true,
+    "changed_from_original": [
+      "answer_contract.py",
+      "grounded_pipeline.py",
+      "intent.py"
+    ],
+    "added_files": [
+      "market_request.py",
+      "tests/test_market_request_regressions.py"
+    ],
+    "manifest_sha256": "5f1ceb4deb11bf64c4262c0c385d361125d73b85bda2b8289ff3d4b60cce46f5"
+  },
+  "publication_candidate_review": {
+    "files_checked": 89,
+    "python_files_parsed": 54,
+    "local_links_checked": 126,
+    "scan_scope": [
+      "personal_absolute_path",
+      "private_key",
+      "provider_token",
+      "credential_literal",
+      "credential_in_url",
+      "email"
+    ],
+    "reviewed_synthetic_fixture_findings": [
+      {
+        "path": "code/korean-stock-agent/tests/test_conversation_evaluation.py",
+        "line": 68,
+        "kind": "credential_in_url",
+        "synthetic_test_fixture": true
+      },
+      {
+        "path": "code/korean-stock-agent/tests/test_evaluation.py",
+        "line": 180,
+        "kind": "credential_in_url",
+        "synthetic_test_fixture": true
+      },
+      {
+        "path": "code/korean-stock-agent/tests/test_evaluation.py",
+        "line": 180,
+        "kind": "email",
+        "synthetic_test_fixture": true
+      },
+      {
+        "path": "code/korean-stock-agent/tests/test_feedback.py",
+        "line": 95,
+        "kind": "credential_in_url",
+        "synthetic_test_fixture": true
+      },
+      {
+        "path": "code/korean-stock-agent/tests/test_feedback.py",
+        "line": 95,
+        "kind": "email",
+        "synthetic_test_fixture": true
+      }
+    ],
+    "unresolved_findings": [],
+    "note": "Pattern and file-selection review; not a comprehensive security audit. Credentials, runtime data and full conversations were not copied."
+  },
+  "live_ollama_or_provider_run": false,
+  "live_run_scope_note": "This report covers packaging and offline regression checks; subsequent live checks are recorded separately.",
+  "subsequent_live_check": "projects/evidence/stock-live-check.json",
+  "post_fix_live_check": "projects/evidence/stock-live-fix-check.json",
+  "github_uploaded": false,
+  "publication_phase": "Pre-upload candidate review; upload confirmation is recorded separately.",
+  "browser_demo": "projects/evidence/stock-ui-demo.json"
+}

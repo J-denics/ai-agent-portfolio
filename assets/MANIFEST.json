@@ -1,0 +1,69 @@
+{
+  "prepared_on": "2026-12-07",
+  "assets": [
+    {
+      "path": "assets/stock-followup.png",
+      "source": "korean-stock-ai/preview-conversational-agent.png",
+      "sha256": "071d54e7e4919c7ffcc66422cdf7545a35a017b547e305a535e6e8e573e27429",
+      "copied_without_changes": true,
+      "scope": "Existing application screenshot; capture environment and exact code version not verified.",
+      "visual_reviewed_on": "2026-12-07",
+      "new_application_run": false
+    },
+    {
+      "path": "assets/stock-source-fallback.png",
+      "source": "korean-stock-ai/preview-disclosure-source.png",
+      "sha256": "bf393f2a659d940bf80a20cbf40745553882c0ea4026c4375d069c55fd108010",
+      "copied_without_changes": true,
+      "scope": "Existing screenshot showing source excerpts when an interpretation was not confirmed; capture environment not verified.",
+      "visual_reviewed_on": "2026-12-07",
+      "new_application_run": false
+    },
+    {
+      "path": "assets/rfp-architecture.png",
+      "source": "enterprise-work-assistant/system-architecture-v2/시스템_아키텍처_v2.png",
+      "sha256": "226d495d4e99aa389b627950e1b1257a1d2ee52d90337deeec339b889dba90ce",
+      "copied_without_changes": true,
+      "scope": "Existing architecture illustration, not a runtime screenshot.",
+      "visual_reviewed_on": "2026-12-07",
+      "new_application_run": false
+    },
+    {
+      "path": "assets/rfp-inference-time.png",
+      "source": "projects/evidence/rfp-inference-review.json#early_stopping.test",
+      "source_sha256": "4c494eaddd314cd5638ec2217d2d24ef7ba587ae186bead79ab47b4141109a94",
+      "generator": "scripts/plot_rfp_inference.ps1",
+      "sha256": "d4e138d61e1ce959b64f4dd3e033a98fef7748bdcd4f8c5075fffb5fbce0328b",
+      "scope": "Chart of historical timing; not a new GPU run.",
+      "prepared_on": "2026-12-07"
+    },
+    {
+      "path": "assets/stock-live-rsi-gap.jpg",
+      "source": "Local public snapshot served on port 8787; actual browser question on 2026-12-07",
+      "sha256": "05c5b8588d17fb2e58c74e757791bbdfb1ea139882b5304875f1f9debb0cfdc5",
+      "scope": "Observed RSI omission: question and answer shown together with RSI in the source panel.",
+      "visual_reviewed_on": "2026-12-07",
+      "new_application_run": true,
+      "related_evidence": "projects/evidence/stock-live-check.json"
+    },
+    {
+      "path": "assets/stock-live-rsi-fixed.jpg",
+      "source": "Actual public app browser session on 2026-12-08",
+      "sha256": "0fbcfb3bca58d22aa20d78c7e48bee20f7c55973ad1abf15077d88db042c0eed",
+      "scope": "Browser screenshot clip of the question, answer and retrieval notice. No answer text or data was edited.",
+      "visual_reviewed_on": "2026-12-08",
+      "new_application_run": true,
+      "related_evidence": "projects/evidence/stock-ui-demo.json"
+    },
+    {
+      "path": "assets/stock-live-volume-fixed.jpg",
+      "source": "Actual public app browser session on 2026-12-08",
+      "sha256": "1a550f0fe2bc6724e22c13b5d152f6f1f83dd90d0564a7833ad871c25dcf2f40",
+      "scope": "Viewport screenshot of the follow-up question, answer, reused evidence and conversation context.",
+      "visual_reviewed_on": "2026-12-08",
+      "new_application_run": true,
+      "related_evidence": "projects/evidence/stock-ui-demo.json"
+    }
+  ],
+  "updated_on": "2026-12-08"
+}

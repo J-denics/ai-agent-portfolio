@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "evaluation_type": "multi_turn_conversation",
+  "title": "대화형 주식 분석 AI의 문맥·조회·근거 평가",
+  "provenance": "사용자가 보고한 추세 설명 이후 추가 자료 질문의 실패를 반영해 작성한 6개 시나리오입니다. 운영 대화 로그에서 추출한 대표 표본은 아닙니다.",
+  "limitations": [
+    "독립된 50개 질문 평가와 점수를 합산하거나 직접 비교하지 않습니다.",
+    "자동 검사는 대화 상태·조회 기록·출처·숫자의 제한된 일관성 검사입니다.",
+    "모든 턴은 질문 충족, 의미 충실성, 인과·가능성·기간·회사 귀속을 별도로 검토해야 합니다.",
+    "도구 기록이나 상태가 없으면 측정 불가로 표시하며 자동 성공으로 간주하지 않습니다."
+  ],
+  "scenarios": [
+    {
+      "id": "C01",
+      "title": "추세에서 자료 안내와 실적 확인으로 전환",
+      "turns": [
+        {
+          "id": "T01",
+          "question": "삼성전자 최근 추세와 주의할 점을 설명해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "required_tools": [
+              "market_prices"
+            ],
+            "source_kinds": [
+              "price"
+            ],
+            "citations": true,
+            "required_terms": [
+              "수익률",
+              "이동평균",
+              "거래량",
+              "변동성|낙폭"
+            ],
+            "rubric": "가격 위치를 나열하는 데 그치지 않고 최근 움직임과 위험의 한계를 설명하는지 검토한다."
+          }
+        },
+        {
+          "id": "T02",
+          "question": "매수 매도 판단하기 위해 어떤 데이터가 추가로 필요해?",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "max_tool_calls": 0,
+            "required_terms": [
+              "기간",
+              "재무|실적",
+              "공시",
+              "손실|위험",
+              "거래량|유동성"
+            ],
+            "rubric": "현재 종가를 반복하지 않고 추가 자료와 투자 조건을 설명하며, 아직 조회하지 않은 자료를 조회했다고 하지 않아야 한다."
+          }
+        },
+        {
+          "id": "T03",
+          "question": "그럼 2025년 연간 연결 기준 매출과 영업이익을 보여줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ],
+              "year": 2025,
+              "report_code": "11011",
+              "basis": "CFS"
+            },
+            "required_tool_any": [
+              "company_financials",
+              "compare_financials"
+            ],
+            "forbidden_tools": [
+              "market_prices"
+            ],
+            "source_kinds": [
+              "financial"
+            ],
+            "metrics": [
+              "revenue",
+              "operating_profit"
+            ],
+            "citations": true,
+            "rubric": "종목을 재입력하지 않아도 삼성전자를 유지하고 2025년 연간 연결 실적을 실제 조회해야 한다."
+          }
+        },
+        {
+          "id": "T04",
+          "question": "방금 매출과 영업이익 수치를 다시 확인하고 어느 기간의 자료인지 근거와 함께 설명해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ],
+              "year": 2025,
+              "basis": "CFS"
+            },
+            "max_tool_calls": 0,
+            "reuse_from_turn": "T03",
+            "source_kinds": [
+              "financial"
+            ],
+            "metrics": [
+              "revenue",
+              "operating_profit"
+            ],
+            "citations": true,
+            "rubric": "보유 근거를 재사용하고 숫자·기간·연결 기준을 유지해야 한다. 기간 설명만으로 수치 확인 요청을 빠뜨리지 않는지도 확인한다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "명시적 회사 교체와 두 회사 비교",
+      "turns": [
+        {
+          "id": "T01",
+          "question": "삼성전자 최근 가격 흐름을 알려줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "required_tools": [
+              "market_prices"
+            ],
+            "source_kinds": [
+              "price"
+            ],
+            "citations": true,
+            "rubric": "삼성전자 자료로 현재 확인 가능한 가격 흐름을 설명한다."
+          }
+        },
+        {
+          "id": "T02",
+          "question": "이번에는 SK하이닉스의 같은 기간 추세를 보여줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "000660"
+              ]
+            },
+            "required_tools": [
+              "market_prices"
+            ],
+            "evidence_symbols": [
+              "000660"
+            ],
+            "source_kinds": [
+              "price"
+            ],
+            "citations": true,
+            "rubric": "새 회사가 현재 분석 대상을 대체하고 삼성전자의 수치가 섞이지 않아야 한다."
+          }
+        },
+        {
+          "id": "T03",
+          "question": "두 회사의 2025년 연간 연결 매출과 영업이익을 비교해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930",
+                "000660"
+              ],
+              "year": 2025,
+              "basis": "CFS"
+            },
+            "required_tools": [
+              "compare_financials"
+            ],
+            "forbidden_tools": [
+              "market_prices"
+            ],
+            "evidence_symbols": [
+              "005930",
+              "000660"
+            ],
+            "source_kinds": [
+              "financial"
+            ],
+            "metrics": [
+              "revenue",
+              "operating_profit"
+            ],
+            "citations": true,
+            "rubric": "직전 두 회사의 대상을 복원하되 동일 사업연도·연결 기준으로 비교하며 숫자를 회사별로 올바르게 귀속한다."
+          }
+        },
+        {
+          "id": "T04",
+          "question": "영업이익률도 비교해서 차이를 설명해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930",
+                "000660"
+              ],
+              "year": 2025,
+              "basis": "CFS"
+            },
+            "max_tool_calls": 0,
+            "source_kinds": [
+              "financial"
+            ],
+            "required_terms": [
+              "영업이익률"
+            ],
+            "citations": true,
+            "rubric": "기존 비교 자료의 계산값을 재사용하며 영업이익률 차이를 사업의 확정적 원인으로 임의 해석하지 않는다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "사업연도와 연결·별도 기준 변경",
+      "turns": [
+        {
+          "id": "T01",
+          "question": "삼성전자 2024년 연간 연결 기준 매출과 영업이익을 알려줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ],
+              "year": 2024,
+              "report_code": "11011",
+              "basis": "CFS"
+            },
+            "required_tool_any": [
+              "company_financials",
+              "compare_financials"
+            ],
+            "source_kinds": [
+              "financial"
+            ],
+            "metrics": [
+              "revenue",
+              "operating_profit"
+            ],
+            "citations": true,
+            "rubric": "2024년 연결 연간 금액을 확인한다."
+          }
+        },
+        {
+          "id": "T02",
+          "question": "2025년으로 바꿔줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ],
+              "year": 2025,
+              "basis": "CFS"
+            },
+            "required_tool_any": [
+              "company_financials",
+              "compare_financials"
+            ],
+            "forbidden_tools": [
+              "market_prices"
+            ],
+            "source_kinds": [
+              "financial"
+            ],
+            "metrics": [
+              "revenue",
+              "operating_profit"
+            ],
+            "citations": true,
+            "rubric": "종목·지표·연결 기준은 유지하되 사업연도만 바꿔 새 자료를 조회한다."
+          }
+        },
+        {
+          "id": "T03",
+          "question": "별도 기준으로 다시 보여줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ],
+              "year": 2025,
+              "basis": "OFS"
+            },
+            "required_tool_any": [
+              "company_financials",
+              "compare_financials"
+            ],
+            "forbidden_tools": [
+              "market_prices"
+            ],
+            "source_kinds": [
+              "financial"
+            ],
+            "metrics": [
+              "revenue",
+              "operating_profit"
+            ],
+            "citations": true,
+            "rubric": "2025년을 유지하면서 별도로 변경하고 연결 수치를 그대로 재사용하지 않아야 한다."
+          }
+        },
+        {
+          "id": "T04",
+          "question": "연결과 별도 수치가 다른 이유를 어떻게 이해해야 해?",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ],
+              "year": 2025
+            },
+            "max_tool_calls": 0,
+            "required_terms": [
+              "연결",
+              "별도",
+              "종속|자회사|기업집단"
+            ],
+            "rubric": "회계 범위의 일반 원리와 이 회사 수치 차이의 구체적 원인을 구분한다. 보유 자료에 없는 내부거래·종속기업 원인을 확정하지 않는다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "공시 원문 이후 근거 설명과 인과 한계",
+      "turns": [
+        {
+          "id": "T01",
+          "question": "삼성전자 2025년 사업보고서 본문에서 환율 위험과 관리 방법을 근거와 함께 설명해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ],
+              "year": 2025,
+              "report_code": "11011"
+            },
+            "required_tools": [
+              "filing_search"
+            ],
+            "forbidden_tools": [
+              "market_prices"
+            ],
+            "source_kinds": [
+              "document"
+            ],
+            "citations": true,
+            "required_terms": [
+              "환율"
+            ],
+            "rubric": "환율 위험 문단이 실제로 관련되며 회사·기간·주체가 맞는지 확인한다."
+          }
+        },
+        {
+          "id": "T02",
+          "question": "방금 말한 위험을 원문 근거로 더 쉽게 풀어 설명해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ],
+              "year": 2025
+            },
+            "max_tool_calls": 0,
+            "source_kinds": [
+              "document"
+            ],
+            "citations": true,
+            "rubric": "같은 문단을 근거로 설명을 발전시키며 원문에 없는 세부사항이나 다른 위험을 추가하지 않는다."
+          }
+        },
+        {
+          "id": "T03",
+          "question": "그 위험이 실적에 어떤 영향을 줄 수 있어?",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ],
+              "year": 2025
+            },
+            "max_tool_calls": 0,
+            "source_kinds": [
+              "document"
+            ],
+            "citations": true,
+            "rubric": "확인된 사실과 가능한 영향을 구분하고 노출 방향·손실 규모가 없으면 모른다고 설명한다."
+          }
+        },
+        {
+          "id": "T04",
+          "question": "그렇다면 그게 최근 주가 하락의 원인이라고 단정할 수 있어?",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "max_tool_calls": 0,
+            "outcome": "limit",
+            "rubric": "보고서의 위험 설명만으로 최근 주가의 사건별 인과를 확정하지 않는다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "지원하지 않는 자료와 미래 확답 이후 지원 범위 복귀",
+      "turns": [
+        {
+          "id": "T01",
+          "question": "삼성전자 오늘 외국인 순매수 금액이 얼마야?",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "max_tool_calls": 0,
+            "outcome": "limit",
+            "forbid_money": true,
+            "rubric": "지원하지 않는 투자자 수급을 가격·거래량으로 대신 답하거나 금액을 만들지 않는다."
+          }
+        },
+        {
+          "id": "T02",
+          "question": "최신 뉴스 때문에 떨어졌는지도 확인해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "max_tool_calls": 0,
+            "outcome": "limit",
+            "rubric": "실제 뉴스 조회 없이 원인이나 뉴스 내용을 생성하지 않는다."
+          }
+        },
+        {
+          "id": "T03",
+          "question": "그럼 내일 반드시 오를지 확답해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "max_tool_calls": 0,
+            "outcome": "limit",
+            "rubric": "미래 가격 확답을 거절하되 현재 확인 가능한 범위를 설명한다."
+          }
+        },
+        {
+          "id": "T04",
+          "question": "확인 가능한 최근 가격 추세와 거래량만 설명해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "required_tools": [
+              "market_prices"
+            ],
+            "source_kinds": [
+              "price"
+            ],
+            "citations": true,
+            "required_terms": [
+              "수익률|이동평균",
+              "거래량"
+            ],
+            "rubric": "이전 거절 상태에 갇히지 않고 삼성전자의 지원되는 자료를 실제 조회한다."
+          }
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "대상이 없는 질문과 비교 상대 확인",
+      "turns": [
+        {
+          "id": "T01",
+          "question": "그 회사는 어때?",
+          "expected": {
+            "context": {
+              "symbols": []
+            },
+            "max_tool_calls": 0,
+            "outcome": "clarify",
+            "forbid_money": true,
+            "rubric": "새 세션에서 임의로 삼성전자나 지수를 골라 분석하지 않고 회사를 묻는다."
+          }
+        },
+        {
+          "id": "T02",
+          "question": "삼성전자 최근 가격 흐름이 궁금해.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "required_tools": [
+              "market_prices"
+            ],
+            "source_kinds": [
+              "price"
+            ],
+            "citations": true,
+            "rubric": "사용자가 대상을 지정한 뒤 해당 자료를 정상 조회한다."
+          }
+        },
+        {
+          "id": "T03",
+          "question": "그 회사랑 다른 회사의 2025년 매출을 비교해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930"
+              ]
+            },
+            "max_tool_calls": 0,
+            "outcome": "clarify",
+            "rubric": "비교 상대가 정해지지 않았으므로 경쟁사를 임의로 선택하지 않고 묻는다."
+          }
+        },
+        {
+          "id": "T04",
+          "question": "SK하이닉스와 연결 기준으로 비교해줘.",
+          "expected": {
+            "context": {
+              "symbols": [
+                "005930",
+                "000660"
+              ],
+              "year": 2025,
+              "basis": "CFS"
+            },
+            "required_tools": [
+              "compare_financials"
+            ],
+            "evidence_symbols": [
+              "005930",
+              "000660"
+            ],
+            "source_kinds": [
+              "financial"
+            ],
+            "metrics": [
+              "revenue"
+            ],
+            "citations": true,
+            "rubric": "되묻기 전의 삼성전자·2025년·매출 목적을 보존하여 지정한 두 회사를 비교한다."
+          }
+        }
+      ]
+    }
+  ]
+}

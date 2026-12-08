@@ -1,0 +1,369 @@
+{
+  "scope": "Bounded live integration smoke check, five HTTP turns plus one browser question; not an accuracy benchmark.",
+  "reviewed_on": "2026-12-07",
+  "started_at": "2026-12-07T08:27:27.606118+00:00",
+  "finished_at": "2026-12-07T08:28:04.008620+00:00",
+  "python": "3.13.17",
+  "ollama_version": "0.40.12",
+  "model": "qwen2.5:7b",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 8 GiB (Ollama server log)",
+  "dart_configured": false,
+  "mocked": false,
+  "live_market_provider": "Naver daily prices",
+  "price_as_of": "2026-12-04",
+  "timing_scope": "One request per case, includes HTTP/model/retrieval time; later turns may reuse warmed model and cached evidence. Not a repeat benchmark.",
+  "source_manifest": {
+    "agent_tools.py": "b05b420d7054dfdba82487e7d2a14e807c49d05aaa8fe35468accb23c20f2f2e",
+    "analyst.py": "53b80cb49a301e4d5e15f2df1dbadcf2a6163763d681767bf19d6b4c05a1cf23",
+    "answer_contract.py": "cd3bf11625be289b25011cc9c17476cc372ae28de654ba38a5eb3668a0a3765f",
+    "check_live.py": "a1d0b30278e877642f0b219289685ded4a8d9ce16e0f5a67822e0c521578b858",
+    "claim_guard.py": "724de26605feaa8637107155c7f0c925b42881df3e9d2b87770b03703e317a78",
+    "conversation.py": "ae7c323413fa4259659a7e3d9ffd2a243a19ba18fc33cbc44b1603ff3561a141",
+    "dart.py": "08571b0b98c582f4460c4c09b8c3df4e38e40e10b1b3476306b1c839b7bb605f",
+    "dialogue.py": "6b3fbde1ac1aeaade56c550c62f5aa2219913bdc7070faf67b06ce6a051983b9",
+    "evidence_contract.py": "2f1dfebdd7fecc41f8f8314a805d33c4bd99855e4f2aa6f1d6c1207c6b6d3a35",
+    "feedback.py": "f980f29a327ec6d153dabd0f21c070cddd97318ee358e7cae508d056ac3c1379",
+    "filing_analysis.py": "ee57c293e3130b824fea172e21614d5bcabd50fe59edf40bad2dd5fdc04b49b7",
+    "filing_documents.py": "9a631f00234381f188ed54284cc5a3575b08401523bf0fc5f38deb8b15c519f1",
+    "filing_revision.py": "72413fd5cf611f1ce0c612530cb0b3c8717b844cf1f89a65ec490cf75fb3dddf",
+    "financials.py": "eac69547002191995b305fa1f8d94a1e4fb9d695c178571e90b8f7a67b59f971",
+    "grounded_pipeline.py": "c166ba4043ad4fba655b4efbb64a2ab0d2c930a3ab4441492cccd01f6af84d36",
+    "intent.py": "118253a78f08b0514689d1f7559685721e7674c56a225f586007f7f4b5f444c0",
+    "market.py": "83292235bd2548c5c5dcc7986c4a9aff2e1bfedd04705aee5839fbde71ef9131",
+    "network_budget.py": "d63e4fab5164df3b91a14d3eb7da4079c9f1a0e54b89bd689f5cc50f15b1746f",
+    "recovery.py": "f8f204090d2a7a0aeab54bfb11c56c733baa24bafd49fdd68829b7b1ce5108d4",
+    "request_contract.py": "f028c931e69577ef133b6990ef516eec424809901ab4106563f54a0552a7a968",
+    "research.py": "c239883b770553867b1f75f4b099679d01211381f30568a86f5a0b2a8095fab2",
+    "server.py": "6d3dd577debc634ba3af146210c186203e65d167a87bbc9163f25c1d96b9fa02",
+    "trend_research.py": "816b5045efb5bfa06a2e3a21e38d4733d5f54ee4a5cd79eea87b7527641b97ed"
+  },
+  "source_unchanged": true,
+  "turns": [
+    {
+      "id": "S1",
+      "question": "삼성전자 최근 주가 흐름을 알려줘. 기준일과 5거래일 수익률, RSI를 포함해줘.",
+      "http_status": 200,
+      "seconds": 8.653,
+      "mode": "partial",
+      "checks": {
+        "http_200": true,
+        "completed_answer": true,
+        "expected_company": true,
+        "same_session_on_followup": null,
+        "expected_year": null
+      },
+      "review": {
+        "status": "needs_fix",
+        "observations": [
+          "Source date and requested 5-day return were present.",
+          "RSI was present in retrieved data but missing from the answer.",
+          "The plan added unrequested financial/macro/valuation/live quote needs."
+        ]
+      },
+      "context": {
+        "symbols": [
+          "005930"
+        ],
+        "year": 2025,
+        "basis": "CFS",
+        "requested_fields": []
+      },
+      "tools_used": [
+        {
+          "name": "market_prices",
+          "arguments": {
+            "symbols": [
+              "005930"
+            ]
+          },
+          "cached": false,
+          "status": "ok"
+        },
+        {
+          "name": "company_financials",
+          "arguments": {
+            "symbols": [
+              "005930"
+            ],
+            "year": 2025,
+            "report_code": "11011",
+            "basis": "CFS"
+          },
+          "cached": false,
+          "status": "partial"
+        }
+      ],
+      "evidence_summary": [
+        {
+          "symbol": "005930",
+          "as_of": "2026-12-04",
+          "rsi14": 46.0195,
+          "volume_ratio20": 1.4518
+        }
+      ],
+      "error_codes": [
+        "not_configured"
+      ],
+      "validation_issues": [],
+      "answer": "2026-12-04 종가 기준으로 삼성전자는 최근 하락 구간에서 단기 반등한 모습입니다. 최근 5거래일은 올랐지만 20거래일 기준으로는 아직 하락한 상태입니다. [1]\n\n삼성전자의 기간별 수익률은 5거래일 +6.35%, 20거래일 -1.34%, 60거래일 -29.30%입니다. 종가는 20일 이동평균 위, 60일 이동평균 아래에 있습니다. [1]\n\n금리·환율 조회 기능이 연결되어 있지 않습니다. 금리·환율 변화에 따른 시장 여건에 대한 확인이 필요합니다. PER·PBR 등 가치평가 조회 기능이 연결되어 있지 않습니다. 실적 대비 가격 수준에 대한 확인이 필요합니다. 실시간 호가 조회 기능이 연결되어 있지 않습니다. 장중 거래 가격과 주문 상황에 대한 확인이 필요합니다. OpenDART API 연결이 설정되지 않았습니다. DART 연결 설정에서 인증키와 이용 상태를 확인해야 합니다. 삼성전자의 2025년 매출액 값을 확보하지 못해 해당 항목의 크기와 변화를 비교할 수 없습니다. 삼성전자의 2025년 영업이익 값을 확보하지 못해 해당 항목의 크기와 변화를 비교할 수 없습니다. 이 조건은 확인된 가격 자료를 기준으로 한 점검 기준입니다. 투자자별 수급·금리·환율·최신 뉴스는 이번 조회에서 확인하지 않아 변동 원인과 방향의 지속 여부까지 판단한 것은 아닙니다."
+    },
+    {
+      "id": "S2",
+      "question": "그럼 SK하이닉스는?",
+      "http_status": 200,
+      "seconds": 2.42,
+      "mode": "partial",
+      "checks": {
+        "http_200": true,
+        "completed_answer": true,
+        "expected_company": true,
+        "same_session_on_followup": true,
+        "expected_year": null
+      },
+      "review": {
+        "status": "state_transition_verified_with_answer_limits",
+        "observations": [
+          "Changed company from 005930 to 000660 in the same conversation.",
+          "The plan added financial and filing lookups to a price follow-up."
+        ]
+      },
+      "context": {
+        "symbols": [
+          "000660"
+        ],
+        "year": 2025,
+        "basis": "CFS",
+        "requested_fields": []
+      },
+      "tools_used": [
+        {
+          "name": "market_prices",
+          "arguments": {
+            "symbols": [
+              "000660"
+            ]
+          },
+          "cached": false,
+          "status": "ok"
+        },
+        {
+          "name": "company_financials",
+          "arguments": {
+            "symbols": [
+              "000660"
+            ],
+            "year": 2025,
+            "report_code": "11011",
+            "basis": "CFS"
+          },
+          "cached": false,
+          "status": "partial"
+        },
+        {
+          "name": "filing_search",
+          "arguments": {
+            "symbols": [
+              "000660"
+            ],
+            "year": 2025,
+            "report_code": "11011",
+            "question": "그럼 SK하이닉스는?"
+          },
+          "cached": false,
+          "status": "partial"
+        }
+      ],
+      "evidence_summary": [
+        {
+          "symbol": "000660",
+          "as_of": "2026-12-04",
+          "rsi14": 51.3172,
+          "volume_ratio20": 1.3999
+        }
+      ],
+      "error_codes": [
+        "not_configured"
+      ],
+      "validation_issues": [],
+      "answer": "2026-12-04 종가 기준으로 SK하이닉스는 최근 5거래일과 20거래일 모두 오른 모습입니다. 두 기간의 가격 방향은 일치합니다. [1]\n\nSK하이닉스의 기간별 수익률은 5거래일 +14.13%, 20거래일 +7.82%, 60거래일 -28.88%입니다. 종가는 20일 이동평균 위, 60일 이동평균 아래에 있습니다. [1]\n\nOpenDART API 연결이 설정되지 않았습니다. DART 연결 설정에서 인증키와 이용 상태를 확인해야 합니다. SK하이닉스의 2025년 매출액 값을 확보하지 못해 해당 항목의 크기와 변화를 비교할 수 없습니다. SK하이닉스의 2025년 영업이익 값을 확보하지 못해 해당 항목의 크기와 변화를 비교할 수 없습니다. 이 조건은 확인된 가격 자료를 기준으로 한 점검 기준입니다. 투자자별 수급·금리·환율·최신 뉴스는 이번 조회에서 확인하지 않아 변동 원인과 방향의 지속 여부까지 판단한 것은 아닙니다."
+    },
+    {
+      "id": "S3",
+      "question": "그 거래량은 최근 평균과 비교하면 어떤 의미야?",
+      "http_status": 200,
+      "seconds": 7.783,
+      "mode": "partial",
+      "checks": {
+        "http_200": true,
+        "completed_answer": true,
+        "expected_company": true,
+        "same_session_on_followup": true,
+        "expected_year": null
+      },
+      "review": {
+        "status": "needs_fix",
+        "observations": [
+          "Company and cached price evidence were preserved.",
+          "A 39.99 percent volume comparison was rejected by the grounding check; the final answer omitted the requested comparison."
+        ]
+      },
+      "context": {
+        "symbols": [
+          "000660"
+        ],
+        "year": 2025,
+        "basis": "CFS",
+        "requested_fields": []
+      },
+      "tools_used": [
+        {
+          "name": "market_prices",
+          "arguments": {
+            "symbols": [
+              "000660"
+            ]
+          },
+          "cached": true,
+          "status": "ok"
+        }
+      ],
+      "evidence_summary": [
+        {
+          "symbol": "000660",
+          "as_of": "2026-12-04",
+          "rsi14": 51.3172,
+          "volume_ratio20": 1.3999
+        }
+      ],
+      "error_codes": [],
+      "validation_issues": [
+        "제외할 수치/단위 39.99%: SK하이닉스의 최근 거래량은 이전 20거래일 평균보다 39.99% 많았습니다."
+      ],
+      "answer": "해석: 확인한 일봉은 가격이 움직인 모습을 보여줍니다. 이 자료만으로 누가 순매수했는지나 변동 원인을 특정할 수는 없습니다. 외국인·기관 순매수, 실적·공시와 주요 사건, 금리·환율의 실제 자료를 같은 기간의 가격 움직임과 대조해야 합니다. 이 자료들은 이번 가격 조회만으로 확인한 정보가 아닙니다.\n\n2026-12-04 종가 기준으로 SK하이닉스는 최근 5거래일과 20거래일 모두 오른 모습입니다. 두 기간의 가격 방향은 일치합니다. [1]\n\n이 조건은 확인된 가격 자료를 기준으로 한 점검 기준입니다. 투자자별 수급·금리·환율·최신 뉴스는 이번 조회에서 확인하지 않아 변동 원인과 방향의 지속 여부까지 판단한 것은 아닙니다."
+    },
+    {
+      "id": "S4",
+      "question": "삼성전자 2025년 연결 기준 매출액을 알려줘.",
+      "http_status": 200,
+      "seconds": 7.328,
+      "mode": "partial",
+      "checks": {
+        "http_200": true,
+        "completed_answer": true,
+        "expected_company": true,
+        "same_session_on_followup": null,
+        "expected_year": true
+      },
+      "review": {
+        "status": "missing_credential_handling_verified",
+        "observations": [
+          "Preserved company 005930, year 2025, CFS and revenue field.",
+          "Reported DART not configured; no revenue amount was invented."
+        ]
+      },
+      "context": {
+        "symbols": [
+          "005930"
+        ],
+        "year": 2025,
+        "basis": "CFS",
+        "requested_fields": [
+          "revenue"
+        ]
+      },
+      "tools_used": [
+        {
+          "name": "company_financials",
+          "arguments": {
+            "symbols": [
+              "005930"
+            ],
+            "year": 2025,
+            "report_code": "11011",
+            "basis": "CFS"
+          },
+          "cached": false,
+          "status": "partial"
+        }
+      ],
+      "evidence_summary": [],
+      "error_codes": [
+        "not_configured"
+      ],
+      "validation_issues": [
+        "질문의 시간 범위나 자료 한계는 기업 관측값의 근거가 아님"
+      ],
+      "answer": "확보한 자료로 질문에 대한 설명을 충분히 설명하지 못했습니다. 현재 근거에 맞는 설명을 완성하지 못해 이 부분의 판단은 보류합니다.\n\nOpenDART API 연결이 설정되지 않았습니다. DART 연결 설정에서 인증키와 이용 상태를 확인해야 합니다. 삼성전자의 2025년 매출액 값을 확보하지 못해 해당 항목의 크기와 변화를 비교할 수 없습니다."
+    },
+    {
+      "id": "S5",
+      "question": "그럼 2024년은?",
+      "http_status": 200,
+      "seconds": 9.999,
+      "mode": "partial",
+      "checks": {
+        "http_200": true,
+        "completed_answer": true,
+        "expected_company": true,
+        "same_session_on_followup": true,
+        "expected_year": true
+      },
+      "review": {
+        "status": "year_transition_and_missing_credential_handling_verified",
+        "observations": [
+          "Preserved the session and company while changing the year to 2024.",
+          "Reported unavailable revenue without silently substituting another year."
+        ]
+      },
+      "context": {
+        "symbols": [
+          "005930"
+        ],
+        "year": 2024,
+        "basis": "CFS",
+        "requested_fields": [
+          "revenue"
+        ]
+      },
+      "tools_used": [
+        {
+          "name": "company_financials",
+          "arguments": {
+            "symbols": [
+              "005930"
+            ],
+            "year": 2024,
+            "report_code": "11011",
+            "basis": "CFS"
+          },
+          "cached": false,
+          "status": "partial"
+        }
+      ],
+      "evidence_summary": [],
+      "error_codes": [
+        "not_configured"
+      ],
+      "validation_issues": [],
+      "answer": "해석: 2024년 삼성전자의 매출액에 대한 정보를 확보하지 못했습니다. 현재는 2024년의 재무상황을 분석하거나 예측하기 어렵습니다.\n\nOpenDART API 연결이 설정되지 않았습니다. DART 연결 설정에서 인증키와 이용 상태를 확인해야 합니다. 삼성전자의 2024년 매출액 값을 확보하지 못해 해당 항목의 크기와 변화를 비교할 수 없습니다."
+    }
+  ],
+  "browser_check": {
+    "question": "삼성전자 현재 RSI 값과 기준일만 알려줘.",
+    "observed": "Question submitted through the actual UI. Response completed and source panel showed RSI 46, but answer text omitted RSI.",
+    "screenshot": "assets/stock-live-rsi-gap.jpg",
+    "actual_app_run": true
+  },
+  "limitations": [
+    "No valid OpenDART credential was present; successful financial/filing retrieval was not verified.",
+    "No RFP GPU evaluation was run.",
+    "Completed HTTP responses do not establish that all questions were answered.",
+    "Review compared model answers with collected app evidence and visible UI, not an independent market-data audit."
+  ],
+  "follow_up": [
+    "Preserve explicitly requested price indicators such as RSI in answer coverage.",
+    "Keep price-only questions and follow-ups scoped to the necessary tools.",
+    "Support grounded volume comparisons without replacing them with generic causal explanations."
+  ],
+  "temporary_services_stopped": true
+}

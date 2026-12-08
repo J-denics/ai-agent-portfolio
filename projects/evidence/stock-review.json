@@ -1,0 +1,251 @@
+{
+  "schema_version": "portfolio-stock-evidence-extract-v1",
+  "reviewed_on": "2026-12-07",
+  "new_live_model_evaluation": false,
+  "agent": {
+    "scope": "stage234_automated_contract_checks_not_independent_expert_accuracy",
+    "started_at": "2026-10-29T01:17:10.898825+00:00",
+    "model": "qwen2.5:7b",
+    "passed": 13,
+    "total": 13,
+    "holdout_executed": false,
+    "source_changed_during_run": false
+  },
+  "agent_source": {
+    "relative_path": "evaluation/results/stage234-delivery.json",
+    "sha256": "3dc062c307b56696802a5cac955f455a9ceceed2584d8724c080b3edad962135"
+  },
+  "historical_vs_public_snapshot": [
+    {
+      "path": "agent_tools.py",
+      "recorded_sha256": "b05b420d7054dfdba82487e7d2a14e807c49d05aaa8fe35468accb23c20f2f2e",
+      "snapshot_sha256": "b05b420d7054dfdba82487e7d2a14e807c49d05aaa8fe35468accb23c20f2f2e",
+      "matches": true
+    },
+    {
+      "path": "analyst.py",
+      "recorded_sha256": "53b80cb49a301e4d5e15f2df1dbadcf2a6163763d681767bf19d6b4c05a1cf23",
+      "snapshot_sha256": "53b80cb49a301e4d5e15f2df1dbadcf2a6163763d681767bf19d6b4c05a1cf23",
+      "matches": true
+    },
+    {
+      "path": "answer_contract.py",
+      "recorded_sha256": "cd3bf11625be289b25011cc9c17476cc372ae28de654ba38a5eb3668a0a3765f",
+      "snapshot_sha256": "cd3bf11625be289b25011cc9c17476cc372ae28de654ba38a5eb3668a0a3765f",
+      "matches": true
+    },
+    {
+      "path": "check_live.py",
+      "recorded_sha256": "a1d0b30278e877642f0b219289685ded4a8d9ce16e0f5a67822e0c521578b858",
+      "snapshot_sha256": "a1d0b30278e877642f0b219289685ded4a8d9ce16e0f5a67822e0c521578b858",
+      "matches": true
+    },
+    {
+      "path": "claim_guard.py",
+      "recorded_sha256": "724de26605feaa8637107155c7f0c925b42881df3e9d2b87770b03703e317a78",
+      "snapshot_sha256": "724de26605feaa8637107155c7f0c925b42881df3e9d2b87770b03703e317a78",
+      "matches": true
+    },
+    {
+      "path": "conversation.py",
+      "recorded_sha256": "ae7c323413fa4259659a7e3d9ffd2a243a19ba18fc33cbc44b1603ff3561a141",
+      "snapshot_sha256": "ae7c323413fa4259659a7e3d9ffd2a243a19ba18fc33cbc44b1603ff3561a141",
+      "matches": true
+    },
+    {
+      "path": "dart.py",
+      "recorded_sha256": "08571b0b98c582f4460c4c09b8c3df4e38e40e10b1b3476306b1c839b7bb605f",
+      "snapshot_sha256": "08571b0b98c582f4460c4c09b8c3df4e38e40e10b1b3476306b1c839b7bb605f",
+      "matches": true
+    },
+    {
+      "path": "dialogue.py",
+      "recorded_sha256": "6b3fbde1ac1aeaade56c550c62f5aa2219913bdc7070faf67b06ce6a051983b9",
+      "snapshot_sha256": "6b3fbde1ac1aeaade56c550c62f5aa2219913bdc7070faf67b06ce6a051983b9",
+      "matches": true
+    },
+    {
+      "path": "evidence_contract.py",
+      "recorded_sha256": "2f1dfebdd7fecc41f8f8314a805d33c4bd99855e4f2aa6f1d6c1207c6b6d3a35",
+      "snapshot_sha256": "2f1dfebdd7fecc41f8f8314a805d33c4bd99855e4f2aa6f1d6c1207c6b6d3a35",
+      "matches": true
+    },
+    {
+      "path": "feedback.py",
+      "recorded_sha256": "f980f29a327ec6d153dabd0f21c070cddd97318ee358e7cae508d056ac3c1379",
+      "snapshot_sha256": "f980f29a327ec6d153dabd0f21c070cddd97318ee358e7cae508d056ac3c1379",
+      "matches": true
+    },
+    {
+      "path": "filing_analysis.py",
+      "recorded_sha256": "ee57c293e3130b824fea172e21614d5bcabd50fe59edf40bad2dd5fdc04b49b7",
+      "snapshot_sha256": "ee57c293e3130b824fea172e21614d5bcabd50fe59edf40bad2dd5fdc04b49b7",
+      "matches": true
+    },
+    {
+      "path": "filing_documents.py",
+      "recorded_sha256": "9a631f00234381f188ed54284cc5a3575b08401523bf0fc5f38deb8b15c519f1",
+      "snapshot_sha256": "9a631f00234381f188ed54284cc5a3575b08401523bf0fc5f38deb8b15c519f1",
+      "matches": true
+    },
+    {
+      "path": "filing_revision.py",
+      "recorded_sha256": "72413fd5cf611f1ce0c612530cb0b3c8717b844cf1f89a65ec490cf75fb3dddf",
+      "snapshot_sha256": "72413fd5cf611f1ce0c612530cb0b3c8717b844cf1f89a65ec490cf75fb3dddf",
+      "matches": true
+    },
+    {
+      "path": "financials.py",
+      "recorded_sha256": "eac69547002191995b305fa1f8d94a1e4fb9d695c178571e90b8f7a67b59f971",
+      "snapshot_sha256": "eac69547002191995b305fa1f8d94a1e4fb9d695c178571e90b8f7a67b59f971",
+      "matches": true
+    },
+    {
+      "path": "grounded_pipeline.py",
+      "recorded_sha256": "8c9a7d6484baf0c7e9c48788d9e21d18ddf3cba0a573eb86089d9f5aaf9d3813",
+      "snapshot_sha256": "c166ba4043ad4fba655b4efbb64a2ab0d2c930a3ab4441492cccd01f6af84d36",
+      "matches": false
+    },
+    {
+      "path": "intent.py",
+      "recorded_sha256": "118253a78f08b0514689d1f7559685721e7674c56a225f586007f7f4b5f444c0",
+      "snapshot_sha256": "118253a78f08b0514689d1f7559685721e7674c56a225f586007f7f4b5f444c0",
+      "matches": true
+    },
+    {
+      "path": "market.py",
+      "recorded_sha256": "83292235bd2548c5c5dcc7986c4a9aff2e1bfedd04705aee5839fbde71ef9131",
+      "snapshot_sha256": "83292235bd2548c5c5dcc7986c4a9aff2e1bfedd04705aee5839fbde71ef9131",
+      "matches": true
+    },
+    {
+      "path": "network_budget.py",
+      "recorded_sha256": "d63e4fab5164df3b91a14d3eb7da4079c9f1a0e54b89bd689f5cc50f15b1746f",
+      "snapshot_sha256": "d63e4fab5164df3b91a14d3eb7da4079c9f1a0e54b89bd689f5cc50f15b1746f",
+      "matches": true
+    },
+    {
+      "path": "recovery.py",
+      "recorded_sha256": "f8f204090d2a7a0aeab54bfb11c56c733baa24bafd49fdd68829b7b1ce5108d4",
+      "snapshot_sha256": "f8f204090d2a7a0aeab54bfb11c56c733baa24bafd49fdd68829b7b1ce5108d4",
+      "matches": true
+    },
+    {
+      "path": "request_contract.py",
+      "recorded_sha256": "f028c931e69577ef133b6990ef516eec424809901ab4106563f54a0552a7a968",
+      "snapshot_sha256": "f028c931e69577ef133b6990ef516eec424809901ab4106563f54a0552a7a968",
+      "matches": true
+    },
+    {
+      "path": "research.py",
+      "recorded_sha256": "c239883b770553867b1f75f4b099679d01211381f30568a86f5a0b2a8095fab2",
+      "snapshot_sha256": "c239883b770553867b1f75f4b099679d01211381f30568a86f5a0b2a8095fab2",
+      "matches": true
+    },
+    {
+      "path": "server.py",
+      "recorded_sha256": "6d3dd577debc634ba3af146210c186203e65d167a87bbc9163f25c1d96b9fa02",
+      "snapshot_sha256": "6d3dd577debc634ba3af146210c186203e65d167a87bbc9163f25c1d96b9fa02",
+      "matches": true
+    },
+    {
+      "path": "trend_research.py",
+      "recorded_sha256": "816b5045efb5bfa06a2e3a21e38d4733d5f54ee4a5cd79eea87b7527641b97ed",
+      "snapshot_sha256": "816b5045efb5bfa06a2e3a21e38d4733d5f54ee4a5cd79eea87b7527641b97ed",
+      "matches": true
+    },
+    {
+      "path": "web/app.js",
+      "recorded_sha256": "288f270befbdf5ba5a88d4d19a9bae99b2ee4bce5b3f024c712a205cba87b232",
+      "snapshot_sha256": "288f270befbdf5ba5a88d4d19a9bae99b2ee4bce5b3f024c712a205cba87b232",
+      "matches": true
+    },
+    {
+      "path": "web/index.html",
+      "recorded_sha256": "1ba8e791352c6d3f50b9edec194790563e00fd73a4141bc0c70faa6e4aeac0d8",
+      "snapshot_sha256": "1ba8e791352c6d3f50b9edec194790563e00fd73a4141bc0c70faa6e4aeac0d8",
+      "matches": true
+    },
+    {
+      "path": "web/style.css",
+      "recorded_sha256": "e335f3510d25cb3dcb420b50737297b4bc77de795ceea4b2a637f6ca2436bca3",
+      "snapshot_sha256": "e335f3510d25cb3dcb420b50737297b4bc77de795ceea4b2a637f6ca2436bca3",
+      "matches": true
+    }
+  ],
+  "ml_report_sources": [
+    {
+      "relative_path": "docs/FREE_MODEL_V7_20261119_RESULTS.ko.md",
+      "sha256": "a93be594ad062c71ab055783c21d8a5c766403214c43ec782d46677c33a2f66c"
+    },
+    {
+      "relative_path": "docs/FREE_MODEL_V9_20261119_RESULTS.ko.md",
+      "sha256": "9751bbb85dcb524c62629705b7b732aa7ce75b7ee4fdf1e3df4154884a900012"
+    },
+    {
+      "relative_path": "docs/FREE_MODEL_V9_FOLLOWUP_20261123.ko.md",
+      "sha256": "49195c55d71416fd69355e1676b5fcb0f8582408f3326b14fac559fb4273039e"
+    },
+    {
+      "relative_path": "docs/FREE_MODEL_V9_STATIC_20261123.ko.md",
+      "sha256": "23a5c66783f0c50458112ebdbfcd8ba7997edacd8dbd632fd6d405559f9ec359"
+    }
+  ],
+  "ml_v7": {
+    "recorded_on": "2026-11-19",
+    "rows": 348,
+    "train_rows": 188,
+    "development_rows": 160,
+    "final_test_used": false,
+    "retained_baseline": "v1",
+    "p5_decision": "NO_GO",
+    "outcomes_deferred_due_to_volume_provenance": 3,
+    "comparison_scope": "v6 versus v7; 20-trading-day target; same rows within each evaluation; B uses 2 features, C uses 9",
+    "comparisons": [
+      {
+        "evaluation": "development",
+        "model": "B",
+        "common_rows": 79,
+        "brier_before": 0.26908,
+        "brier_after": 0.26653,
+        "return_mae_pp_before": 8.954,
+        "return_mae_pp_after": 8.943
+      },
+      {
+        "evaluation": "development",
+        "model": "C",
+        "common_rows": 79,
+        "brier_before": 0.32693,
+        "brier_after": 0.31929,
+        "return_mae_pp_before": 11.045,
+        "return_mae_pp_after": 10.944
+      },
+      {
+        "evaluation": "temporal",
+        "model": "B",
+        "common_rows": 43,
+        "brier_before": 0.28006,
+        "brier_after": 0.28593,
+        "return_mae_pp_before": 11.88,
+        "return_mae_pp_after": 11.869
+      },
+      {
+        "evaluation": "temporal",
+        "model": "C",
+        "common_rows": 43,
+        "brier_before": 0.24748,
+        "brier_after": 0.30022,
+        "return_mae_pp_before": 9.953,
+        "return_mae_pp_after": 10.684
+      }
+    ]
+  },
+  "excluded_from_extract": [
+    "full conversations",
+    "full model responses",
+    "raw financial filings",
+    "API credentials",
+    "source datasets"
+  ],
+  "source_comparison_scope_note": "Compared with the original selected snapshot before public-only indicator fixes; see SOURCE_MANIFEST.json v2 and stock-live-fix-check.json for the revised code."
+}

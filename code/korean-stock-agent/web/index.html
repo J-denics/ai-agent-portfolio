@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e35">
+  <title>장마감 — 한국 주식 리서치 AI</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="장마감 홈"><span class="brand-icon">ㅈ</span><span>장마감<small>LOCAL MARKET INTELLIGENCE</small></span></a>
+  <button class="new-chat" id="new-chat"><span>＋</span> 새 대화</button>
+  <div class="sidebar-label">리서치 워크스페이스</div>
+  <div class="active-nav"><span>◈</span> 대화로 분석하기 <span class="nav-dot"></span></div>
+  <nav class="workspace-tools" aria-label="리서치 도구"><button type="button" data-open-company>공시·재무 <span>↗</span></button><button type="button" data-open-comparison>재무 추이·비교 <span>▥</span></button><button type="button" data-open-document>공시 본문 읽기 <span>▤</span></button><button type="button" data-open-feedback>오답 수정 기록 <span class="feedback-count">0</span></button><a class="evaluation-link" href="/evaluation-report" target="_blank" rel="noopener noreferrer">품질 평가 결과 <span>↗</span></a><button type="button" data-open-dart>DART 연결 설정 <span>⚙</span></button></nav>
+  <section class="watch-section"><div class="sidebar-label">바로 살펴보기</div>
+    <button class="watch" data-symbol="KOSPI"><span><b>코스피</b><small>한국 유가증권시장</small></span><span>↗</span></button>
+    <button class="watch" data-symbol="KOSDAQ"><span><b>코스닥</b><small>한국 코스닥시장</small></span><span>↗</span></button>
+    <button class="watch" data-symbol="005930"><span><b>삼성전자</b><small>005930</small></span><span>↗</span></button>
+    <button class="watch" data-symbol="000660"><span><b>SK하이닉스</b><small>000660</small></span><span>↗</span></button>
+  </section>
+  <div class="sidebar-bottom">
+    <div class="local-card"><span class="status-dot" id="status-dot"></span><strong id="status-label">로컬 AI 확인 중</strong><p id="status-detail">Ollama 연결 상태를 확인합니다.</p><label for="model">사용할 모델</label><select id="model"><option value="">연결 확인 중…</option></select><button id="reconnect">연결 다시 확인 ↻</button></div>
+    <p class="privacy">대화와 맥락은 이 탭과 실행 중인 서버 메모리에 보관됩니다.<br>직접 저장한 수정 기록은 PC에 남습니다.<br>기록 저장만으로 모델이 학습되지는 않습니다.</p>
+  </div>
+</aside>
+<main>
+  <header class="topbar"><div><span class="breadcrumb">워크스페이스</span><span class="slash">/</span> 한국 주식 분석</div><span class="local-badge"><span></span> LOCAL FIRST</span></header>
+  <nav class="mobile-utilities" aria-label="리서치 도구"><button type="button" data-open-company>공시·재무</button><button type="button" data-open-comparison>재무 추이·비교</button><button type="button" data-open-document>공시 본문 읽기</button><button type="button" data-open-feedback>수정 기록 <span class="feedback-count">0</span></button><a class="evaluation-link" href="/evaluation-report" target="_blank" rel="noopener noreferrer">품질 평가 결과 ↗</a><button type="button" data-open-dart>DART 설정</button></nav>
+  <div class="workspace">
+    <section class="conversation" aria-label="주식 분석 대화">
+      <div class="welcome" id="welcome">
+        <div class="eyebrow">당신의 한국 시장 리서치 파트너</div>
+        <h1>시장의 움직임에,<br><em>근거 있는 대답.</em></h1>
+        <p class="intro">궁금한 종목부터 시장의 흐름까지.<br>대화를 이어 가며 필요한 자료를 찾고, 근거와 함께 살펴보세요.</p>
+        <div class="prompt-grid">
+          <button class="prompt" data-question="삼성전자의 최근 추세와 주의할 점을 분석해 줘"><span class="prompt-icon">↗</span><b>종목의 흐름 읽기</b><span>삼성전자, 최근 추세는 어때?</span><i>↗</i></button>
+          <button class="prompt" data-question="코스피와 코스닥의 최근 20거래일 흐름을 비교해 줘"><span class="prompt-icon">▥</span><b>시장 전체 살펴보기</b><span>코스피와 코스닥을 비교해 줘</span><i>↗</i></button>
+          <button class="prompt" data-question="삼성전자와 SK하이닉스의 수익률과 변동성을 비교해 줘"><span class="prompt-icon">⇄</span><b>두 종목 비교하기</b><span>삼성전자 vs. SK하이닉스</span><i>↗</i></button>
+          <button class="prompt" data-question="RSI와 이동평균선은 어떻게 해석해야 해?"><span class="prompt-icon">◎</span><b>지표 쉽게 이해하기</b><span>RSI와 이동평균선, 어떻게 읽어?</span><i>↗</i></button>
+          <button class="prompt" data-question="삼성전자 최근 공시를 알려 줘"><span class="prompt-icon">▤</span><b>최근 공시 확인하기</b><span>삼성전자 최근 공시 · DART 연결</span><i>↗</i></button>
+          <button class="prompt" data-question="삼성전자 최근 실적을 알려 줘"><span class="prompt-icon">▥</span><b>공식 재무 살펴보기</b><span>삼성전자 최근 실적 · DART 연결</span><i>↗</i></button>
+          <button class="prompt prompt-document" data-question="삼성전자 2025년 사업보고서에서 주요 사업과 위험요인을 근거와 함께 설명해 줘"><span class="prompt-icon">▤</span><b>공시 본문에서 근거 찾기</b><span>삼성전자 2025년 사업보고서의 주요 사업과 위험요인</span><i>↗</i></button>
+        </div>
+        <p class="conversation-hint">“좀 더 쉽게 설명해 줘”, “같은 기간에 다른 회사는 어때?”처럼 이어서 물어보세요. 기억한 종목과 보고 기간은 입력창 위에 표시됩니다.</p>
+        <div class="method"><span>01 <b>대화 맥락 확인</b></span><i>→</i><span>02 <b>필요한 자료 조회</b></span><i>→</i><span>03 <b>근거와 함께 답변</b></span></div>
+      </div>
+      <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
+      <div class="composer-wrap">
+        <div id="notice" class="notice" hidden role="status"></div>
+        <div id="context" class="context" hidden role="status" aria-live="polite" aria-label="기억한 대화 맥락"></div>
+        <form id="chat-form"><label class="sr-only" for="question">시장이나 종목에 대해 질문하거나 대화를 이어 가세요</label><textarea id="question" rows="2" maxlength="2000" placeholder="종목·시장에 대해 물어보세요. 이어서 ‘그 이유는?’, ‘더 쉽게 설명해 줘’도 좋아요."></textarea><div class="composer-bottom"><span>한국 주식 · 공시·재무·일봉 근거</span><button id="send" type="submit" aria-label="질문 보내기">질문하기 <span>↑</span></button></div></form>
+        <p class="footnote">AI 해석에는 오류가 있을 수 있습니다. 근거와 기준일을 확인하세요.</p>
+      </div>
+    </section>
+    <aside class="evidence-panel" aria-label="분석 근거">
+      <div class="panel-heading"><h2>데이터 노트</h2><span>DAILY</span></div>
+      <p class="panel-subtitle">답변의 근거와 자료별 기준일을 확인하세요. 패널에서 직접 조회해도 진행 중인 대화의 종목은 바뀌지 않습니다.</p>
+      <button type="button" id="comparison-evidence-open" class="secondary-button comparison-evidence-open" hidden>대화의 재무 비교표 열기 ↗</button>
+      <div class="evidence-tabs" role="tablist" aria-label="데이터 종류"><button type="button" id="price-tab" role="tab" aria-selected="true" aria-controls="price-panel" tabindex="0">주가·지표</button><button type="button" id="company-tab" role="tab" aria-selected="false" aria-controls="company-panel" tabindex="-1">공시·재무</button><button type="button" id="document-tab" role="tab" aria-selected="false" aria-controls="document-panel" tabindex="-1">본문 근거</button></div>
+      <section id="price-panel" role="tabpanel" aria-labelledby="price-tab">
+      <form id="symbol-form"><label class="sr-only" for="symbol">조회할 종목코드</label><input id="symbol" placeholder="종목코드 / KOSPI / KOSDAQ" maxlength="12" autocomplete="off"><button type="submit" aria-label="종목 조회">↗</button></form>
+      <div id="evidence"><div class="empty-note"><div class="note-icon">▤</div><b>데이터를 불러오는 중</b><p>최신 확정 일봉을 조회합니다.</p></div></div>
+      </section>
+      <section id="company-panel" role="tabpanel" aria-labelledby="company-tab" hidden>
+        <div class="connection-summary"><span id="dart-panel-status">DART 연결 확인 중</span><button type="button" data-open-dart>연결 설정</button></div>
+        <form id="company-form" class="company-form"><label for="company-symbol">종목코드</label><input id="company-symbol" placeholder="예: 005930" maxlength="6" autocomplete="off" autocapitalize="characters"><div class="company-period"><div><label for="company-year">사업연도</label><input id="company-year" type="number" placeholder="최신 자료" min="2015" max="2100"></div><div><label for="company-report">보고서</label><select id="company-report"><option value="">최신 자료</option><option value="11011">사업보고서</option><option value="11012">반기보고서</option><option value="11013">1분기보고서</option><option value="11014">3분기보고서</option></select></div></div><button type="submit" id="company-submit" class="primary-button">공시·재무 조회</button></form>
+        <p class="field-note">사업연도·보고서는 재무자료에 적용되며 공시는 최근 90일입니다.</p>
+        <div id="company-evidence" aria-live="polite"><div class="empty-note"><b>기업의 공식 자료를 확인하세요</b><p>DART 인증키를 연결하면 최근 공시와 공시된 재무 자료를 조회할 수 있습니다.</p><button type="button" class="text-button" data-open-dart>DART 연결 안내</button></div></div>
+      </section>
+      <section id="document-panel" role="tabpanel" aria-labelledby="document-tab" hidden>
+        <button type="button" class="secondary-button document-query-button" data-open-document>보고서와 주제 선택</button>
+        <p class="field-note">질문과 관련해 찾은 문단을 확인합니다. 보고서 전체를 검토한 결과는 아니며, 문단 밖의 맥락은 원문에서 확인해 주세요.</p>
+        <div id="document-evidence" aria-live="polite"><div class="empty-note"><b>답변을 공시 본문과 대조하세요</b><p>기업과 사업연도, 읽고 싶은 주제를 선택해 질문하면 근거 발췌를 표시합니다.</p></div></div>
+      </section>
+      <div class="scope-note"><strong>이번 버전의 분석 범위</strong><p>가격 · 거래량 · 이동평균 · RSI · 변동성<br>DART 연결 시 공시·재무·본문 근거</p><p>주가는 당일 봉을 제외한 일봉입니다. 뉴스와 기관·외국인 수급은 아직 연결되지 않았습니다.</p><a class="evaluation-link" href="/evaluation-report" target="_blank" rel="noopener noreferrer">품질 평가 결과 보기 ↗</a><p id="evaluation-status">평가는 기능 검사와 실제 질문 답변을 구분해 확인하세요.</p></div>
+      <details class="setup-help" id="setup-help"><summary>Ollama 시작 안내</summary><p>프로젝트 폴더에서 다음 파일을 실행하면 Ollama와 기본 모델을 준비합니다.</p><code>.\setup-ollama.ps1</code><p>이미 설치했다면 모델을 내려받고 연결을 다시 확인하세요.</p><code>ollama pull qwen2.5:7b</code><a href="https://ollama.com/download/windows" target="_blank" rel="noopener noreferrer">Ollama 공식 다운로드 ↗</a></details>
+    </aside>
+  </div>
+</main>
+<dialog id="dart-dialog" class="app-dialog" aria-labelledby="dart-dialog-title"><div class="dialog-header"><h2 id="dart-dialog-title">DART 연결 설정</h2><button type="button" class="dialog-close" data-close-dialog="dart-dialog" aria-label="DART 설정 닫기">×</button></div><p class="dialog-lead">금융감독원 Open DART 인증키로 기업 공시와 재무 자료를 연결합니다. 키가 없어도 주가 분석은 계속 사용할 수 있습니다.</p><div class="dart-guide"><strong>인증키가 아직 없다면</strong><ol><li><a href="https://opendart.fss.or.kr/" target="_blank" rel="noopener noreferrer">Open DART 공식 사이트 ↗</a>에서 이용 안내를 확인한 뒤 <a id="dart-issuance-link" href="https://opendart.fss.or.kr/uss/umt/EgovMberInsertView.do" target="_blank" rel="noopener noreferrer">인증키 신청 페이지</a>로 이동합니다.</li><li>안내에 따라 가입·신청을 완료하고 발급된 인증키를 복사합니다.</li><li>아래에 입력한 뒤 ‘연결 확인’을 누릅니다. 키는 채팅에 입력하지 마세요.</li></ol></div><p id="dart-status" class="connection-state" role="status">연결 상태를 확인하고 있습니다.</p><form id="dart-key-form" autocomplete="off"><label for="dart-key-input">DART 인증키</label><input id="dart-key-input" type="password" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="100" placeholder="발급받은 인증키 입력"><p class="field-note">키는 실행 중인 서버 메모리에만 보관하며 서버를 종료하면 사라집니다. 브라우저 저장소와 수정 기록에는 저장하지 않습니다.</p><div class="form-actions"><button type="submit" id="dart-key-submit" class="primary-button">연결 확인</button><button type="button" id="dart-key-clear" class="secondary-button" hidden>이번 실행의 키 지우기</button></div></form><p id="dart-key-result" class="form-status" role="status" hidden></p></dialog>
+<dialog id="document-dialog" class="app-dialog document-dialog" aria-labelledby="document-dialog-title">
+  <div class="dialog-header"><h2 id="document-dialog-title">공시 본문 읽기</h2><button type="button" class="dialog-close" data-close-dialog="document-dialog" aria-label="공시 본문 질문 닫기">×</button></div>
+  <p class="dialog-lead">보고서 안에서 질문과 관련된 문단을 찾아 답변과 함께 보여 줍니다. 한 번에 최대 2개 기업의 같은 사업연도·보고서를 읽을 수 있습니다.</p>
+  <form id="document-form" class="document-form">
+    <label for="document-symbols">종목코드 (최대 2개, 쉼표로 구분)</label><input id="document-symbols" placeholder="예: 005930, 000660" autocomplete="off" autocapitalize="characters" maxlength="20" required>
+    <div class="document-period"><div><label for="document-year">사업연도</label><input id="document-year" type="number" min="2015" max="2100" required></div><div><label for="document-report">보고서</label><select id="document-report"><option value="11011">사업보고서</option><option value="11012">반기보고서</option><option value="11013">1분기보고서</option><option value="11014">3분기보고서</option></select></div></div>
+    <label for="document-topic">어떤 내용을 확인할까요?</label><textarea id="document-topic" rows="3" maxlength="400" required>주요 사업과 위험요인</textarea>
+    <p class="field-note">사업연도는 보고서가 다루는 연도입니다. 예를 들어 2025년 사업보고서는 2026년에 제출될 수 있습니다. 공시된 내용의 근거를 찾는 기능이며 주가 변동 원인이나 미래 수익을 검증하지는 않습니다.</p>
+    <div class="form-actions"><button type="submit" id="document-submit" class="primary-button">본문 근거로 질문하기</button><button type="button" class="secondary-button" data-open-dart>DART 연결 설정</button></div>
+  </form><p id="document-result" class="form-status" role="status" hidden></p>
+</dialog>
+<dialog id="comparison-dialog" class="app-dialog comparison-dialog" aria-labelledby="comparison-dialog-title">
+  <div class="dialog-header"><h2 id="comparison-dialog-title">재무 추이·비교</h2><button type="button" class="dialog-close" data-close-dialog="comparison-dialog" aria-label="재무 비교 닫기">×</button></div>
+  <p class="dialog-lead">동일한 보고서와 재무제표 기준으로 최대 3개 기업, 5개 사업연도를 비교합니다. DART 인증키 연결이 필요합니다.</p>
+  <form id="comparison-form" class="comparison-form">
+    <div class="comparison-symbols-field"><label for="comparison-symbols">종목코드 (쉼표로 구분, 최대 3개)</label><input id="comparison-symbols" placeholder="005930, 000660" autocomplete="off" maxlength="30" required></div>
+    <div><label for="comparison-start">시작 사업연도</label><input id="comparison-start" type="number" min="2015" max="2100" required></div>
+    <div><label for="comparison-end">종료 사업연도</label><input id="comparison-end" type="number" min="2015" max="2100" required></div>
+    <div><label for="comparison-report">같은 보고서끼리 비교</label><select id="comparison-report"><option value="11011">사업보고서 (연간)</option><option value="11012">반기보고서</option><option value="11013">1분기보고서</option><option value="11014">3분기보고서</option></select></div>
+    <div><label for="comparison-basis">재무제표 기준</label><select id="comparison-basis"><option value="CFS">연결재무제표 (CFS)</option><option value="OFS">별도재무제표 (OFS)</option></select></div>
+    <button type="submit" id="comparison-submit" class="primary-button">재무 비교 조회</button>
+  </form>
+  <p class="field-note">선택한 기준의 자료가 없으면 ‘자료 없음’으로 표시합니다. 반기·분기는 보고서에 공시된 기간을 확인하세요.</p>
+  <p id="comparison-result" class="form-status" role="status" hidden></p>
+  <div id="comparison-content" aria-live="polite"><div class="empty-note"><b>비교할 종목과 기간을 선택해 주세요</b><p>원 단위 표와 추이 차트로 확인할 수 있습니다.</p></div></div>
+</dialog>
+<dialog id="feedback-dialog" class="app-dialog feedback-dialog" aria-labelledby="feedback-dialog-title"><div class="dialog-header"><h2 id="feedback-dialog-title">오답 수정 기록</h2><button type="button" class="dialog-close" data-close-dialog="feedback-dialog" aria-label="수정 기록 닫기">×</button></div><p class="dialog-lead">직접 저장한 질문·답변·근거와 수정 내용을 검토하고 내보낼 수 있습니다. 기록 저장은 모델 학습이나 자동 승인을 뜻하지 않습니다.</p><p class="field-note">근거를 검토·승인하면 동일한 질문·종목·보고 기간·기준의 다음 답변에서 해당 근거를 우선 검토하도록 반영합니다. 수정 문장이나 과거 숫자를 복사하지 않습니다. 공시 본문을 포함한 답변은 수정 저장·내보내기만 지원합니다.</p><div class="history-toolbar"><span id="feedback-total">기록 확인 중</span><button type="button" id="feedback-export" class="secondary-button">JSONL 내보내기</button></div><p id="feedback-result" class="form-status" role="status" hidden></p><div id="feedback-list"></div><button type="button" id="feedback-more" class="secondary-button" hidden>이전 기록 더 보기</button></dialog>
+</body>
+</html>
