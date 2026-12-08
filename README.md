@@ -2,7 +2,7 @@
 
 Java·Spring 기반 공공 시스템에서 외부 API 연계, 배치 자동화, 대용량 데이터 처리와 서버 구축을 경험했습니다. 이 경험을 바탕으로 **도구 호출과 데이터 검증, 대화 상태와 오류 복구를 설계하는 AI Agent 개발자**로 성장하고 있습니다.
 
-[GitHub](https://github.com/J-denics) · [백엔드 경력](career/backend.md) · [학습 기록](learning/README.md) · [화면·결과 자료](assets/README.md) · [코드·근거 자료 안내](PUBLICATION.md)
+[GitHub](https://github.com/J-denics) · [백엔드 경력](career/backend.md) · [학습 기록](learning/README.md) · [전체 화면·결과 모음](assets/README.md) · [코드·근거 자료 안내](PUBLICATION.md)
 
 ## 핵심 경험
 
@@ -17,6 +17,15 @@ Java·Spring 기반 공공 시스템에서 외부 API 연계, 배치 자동화, 
 
 ## 주요 프로젝트
 
+프로젝트별 소개, 실행 방법, 시연·결과 자료를 아래에서 바로 확인할 수 있습니다.
+
+| 프로젝트 | 소개·설계 | 실행 방법 | 시연·결과 자료 |
+| --- | --- | --- | --- |
+| **장마감 — 주식 Agent** | [문제·역할·구조·검증 결과](projects/korean-stock-ai.md) | [모델 준비·앱 실행·테스트](code/korean-stock-agent/README.md) | [RSI·거래량 실제 시연 화면](assets/README.md#stock-agent-demo) |
+| **Enterprise Work Assistant — RFP** | [문제·역할·추론 개선](projects/enterprise-work-assistant.md) | [웹 화면 실행](https://github.com/J-denics/enterprise-work-assistant/blob/1cd0c9bb036e096723e9e9a0b6b4c2d6b071db43/guide_app.md) · [모델 추론 실행](https://github.com/J-denics/enterprise-work-assistant/blob/1cd0c9bb036e096723e9e9a0b6b4c2d6b071db43/guide_inference.md) | [아키텍처·추론 시간 그래프](assets/README.md#rfp-results) |
+
+주식 Agent는 실제 실행 화면을 제공합니다. RFP는 설계도와 실험 결과를 제공하며, 실제 실행 시연은 아직 포함하지 않았습니다.
+
 ### 장마감 — 국내 주식 리서치 Agent
 
 **개인 프로젝트 · Python · Ollama / Qwen**
@@ -30,9 +39,9 @@ Java·Spring 기반 공공 시스템에서 외부 API 연계, 배치 자동화, 
 
 ![실제 질문에 RSI와 기준일을 제공하는 수정 후 화면](assets/stock-live-rsi-fixed.jpg)
 
-2026-12-08 실제 실행 화면입니다. [거래량 후속 질문과 확인 범위](assets/README.md)
+2026-12-08 주식 Agent 실제 실행 화면입니다. [RSI·거래량 시연과 확인 범위](assets/README.md#stock-agent-demo)
 
-[문제·역할·설계·결과](projects/korean-stock-ai.md) · [코드와 실행 방법](code/korean-stock-agent/README.md) · [평가·모델 비교 근거](projects/stock-evidence.md)
+검증 자료: [주식 Agent 평가·예측 모델 비교](projects/stock-evidence.md) · [실제 실행 점검과 수정 전후 결과](projects/stock-live-check.md)
 
 ### Enterprise Work Assistant — RFP 요구사항 분석
 
@@ -45,7 +54,7 @@ Java·Spring 기반 공공 시스템에서 외부 API 연계, 배치 자동화, 
 - **결과:** 반복 비교용 **18쌍 전체 추론 시간 51.429초 → 3.376초**, 판정과 Macro F1 0.9218 유지. 상세 생성 1회와 빠른 판정 3회 중앙값의 비교이며 모델 로딩·준비 실행·그룹 요약은 제외했습니다.
 - **판단:** 속도와 판정 변화를 함께 검토하고, 효과가 일관되지 않은 종료 검사 최적화는 채택하지 않았습니다.
 
-[문제·역할·설계·결과](projects/enterprise-work-assistant.md) · [소스 코드](https://github.com/J-denics/enterprise-work-assistant/tree/1cd0c9bb036e096723e9e9a0b6b4c2d6b071db43) · [실험 조건과 근거](projects/rfp-inference-evidence.md)
+코드·검증 자료: [RFP 소스 코드](https://github.com/J-denics/enterprise-work-assistant/tree/1cd0c9bb036e096723e9e9a0b6b4c2d6b071db43) · [추론 실험 조건과 근거](projects/rfp-inference-evidence.md)
 
 ## 경력과 학습
 
