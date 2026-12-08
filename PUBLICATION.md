@@ -2,7 +2,7 @@
 
 [포트폴리오](README.md)
 
-2026-12-08 공개 자료 구성과 검증 범위를 정리했습니다. RFP 코드는 기존 공개 저장소의 고정 커밋으로 연결했습니다.
+2026-12-08 [GitHub 공개 저장소](https://github.com/J-denics/ai-agent-portfolio)에 업로드했습니다. 비로그인 상태에서 README와 수정 후 시연 이미지가 표시되는 것을 확인했습니다. RFP 코드는 기존 공개 저장소의 고정 커밋으로 연결했습니다. [첫 공개 커밋과 확인 기록](projects/evidence/github-publication.json)
 
 ## 읽는 순서
 

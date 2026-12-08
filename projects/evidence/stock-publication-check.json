@@ -28,9 +28,9 @@
     "manifest_sha256": "5f1ceb4deb11bf64c4262c0c385d361125d73b85bda2b8289ff3d4b60cce46f5"
   },
   "publication_candidate_review": {
-    "files_checked": 89,
+    "files_checked": 90,
     "python_files_parsed": 54,
-    "local_links_checked": 126,
+    "local_links_checked": 127,
     "scan_scope": [
       "personal_absolute_path",
       "private_key",
@@ -78,7 +78,8 @@
   "live_run_scope_note": "This report covers packaging and offline regression checks; subsequent live checks are recorded separately.",
   "subsequent_live_check": "projects/evidence/stock-live-check.json",
   "post_fix_live_check": "projects/evidence/stock-live-fix-check.json",
-  "github_uploaded": false,
-  "publication_phase": "Pre-upload candidate review; upload confirmation is recorded separately.",
+  "github_uploaded": true,
+  "publication_phase": "Post-publication review; first-commit upload confirmation is recorded separately.",
+  "github_publication": "projects/evidence/github-publication.json",
   "browser_demo": "projects/evidence/stock-ui-demo.json"
 }

@@ -1,0 +1,23 @@
+{
+  "published_on": "2026-12-08",
+  "repository": "https://github.com/J-denics/ai-agent-portfolio",
+  "visibility": "public",
+  "branch": "main",
+  "first_published_commit": "65ef119c6de98020d0a3591ec90754c76da012ad",
+  "first_published_files": 89,
+  "first_commit_local_and_remote_blobs_match": true,
+  "verification": {
+    "method": "GitHub connector repository/tree API and anonymous browser inspection",
+    "readme_rendered": true,
+    "normal_demo_images_loaded": [
+      "assets/stock-live-rsi-fixed.jpg",
+      "assets/stock-live-volume-fixed.jpg"
+    ]
+  },
+  "scope_note": "Records verification of the first published commit. This record and the publication status update are added in a subsequent documentation commit.",
+  "deferred": [
+    "DART successful retrieval verification",
+    "Held-out question evaluation",
+    "Original resume update"
+  ]
+}
