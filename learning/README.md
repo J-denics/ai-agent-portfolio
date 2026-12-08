@@ -6,8 +6,6 @@ NVIDIA AI CAMPUS AX 과정(2026.10~2027.04 예정)을 수강하며 머신러닝�
 
 ## 학습 기록
 
-[개인 AI 학습 노트](https://ml-step-lab-denics-20261123.humbleorbit48.chatgpt.site/#/)에 배운 내용을 정리하고 있습니다. 2026-12-07 비로그인 접근에서는 ChatGPT 로그인 화면이 표시되었으며, 사이트 내부 글의 공개 범위는 별도 확인이 필요합니다.
-
 | 분야 | 상태 | 포트폴리오에서 연결한 산출물 |
 | --- | --- | --- |
 | 머신러닝 | 학습 | [국내 주식 Logistic Regression·Ridge 비교와 채택 판단](../projects/stock-evidence.md) |
