@@ -118,6 +118,15 @@
       "new_application_run": false,
       "visual_reviewed_on": "2026-12-08",
       "related_evidence": "projects/evidence/rfp-ui-demo.json"
+    },
+    {
+      "path": "assets/stock-agent-demo.gif",
+      "source": "Windows 캡처 도구 화면 녹화(56초, 1560x1338) → ffmpeg 1.6배속·6fps·폭 720px GIF",
+      "sha256": "acfe538e579a5a8aa3a824172ce2b1b1a7b8d8d4927541af17bf009ce08c0303",
+      "copied_without_changes": false,
+      "scope": "2026-12-08 공개본(fd1e7dc)을 실제 qwen2.5:7b·시세·OpenDART에 연결해 세 질문을 보낸 화면. 화면 내용은 편집하지 않고 속도와 크기만 바꿈.",
+      "visual_reviewed_on": "2026-12-08",
+      "new_application_run": true
     }
   ],
   "updated_on": "2026-12-08"
