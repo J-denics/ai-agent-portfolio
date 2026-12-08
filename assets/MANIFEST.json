@@ -63,6 +63,61 @@
       "visual_reviewed_on": "2026-12-08",
       "new_application_run": true,
       "related_evidence": "projects/evidence/stock-ui-demo.json"
+    },
+    {
+      "path": "assets/rfp-01-extraction.jpg",
+      "sha256": "ca7516e70983274d0e87ee511d7f5ea9d3f1628b4a4430635c4c0134c4e4f759",
+      "bytes": 41927,
+      "source": "Actual local ReqCheck browser session on 2026-12-08",
+      "scope": "Unedited viewport screenshot of the same actual function_v3 analysis.",
+      "copied_without_changes": false,
+      "new_application_run": true,
+      "visual_reviewed_on": "2026-12-08",
+      "related_evidence": "projects/evidence/rfp-ui-demo.json"
+    },
+    {
+      "path": "assets/rfp-02-overview.jpg",
+      "sha256": "0c19071d7be2fa092851d8ce3b2b5f7613d72811b4c12d7213b32792bda17ba8",
+      "bytes": 44324,
+      "source": "Actual local ReqCheck browser session on 2026-12-08",
+      "scope": "Unedited viewport screenshot of the same actual function_v3 analysis.",
+      "copied_without_changes": false,
+      "new_application_run": true,
+      "visual_reviewed_on": "2026-12-08",
+      "related_evidence": "projects/evidence/rfp-ui-demo.json"
+    },
+    {
+      "path": "assets/rfp-03-login-duplicate.jpg",
+      "sha256": "de9ba17a2dc55131dc67d7a1ef3fa1c3c7ea73f18f72489bfa967db8155e614c",
+      "bytes": 51554,
+      "source": "Actual local ReqCheck browser session on 2026-12-08",
+      "scope": "Unedited viewport screenshot of the same actual function_v3 analysis.",
+      "copied_without_changes": false,
+      "new_application_run": true,
+      "visual_reviewed_on": "2026-12-08",
+      "related_evidence": "projects/evidence/rfp-ui-demo.json"
+    },
+    {
+      "path": "assets/rfp-04-auth-history.jpg",
+      "sha256": "92f7c30fec1cff9709e18a90d983fdb3163b4eba3081621d8c8cca6f8679d982",
+      "bytes": 51731,
+      "source": "Actual local ReqCheck browser session on 2026-12-08",
+      "scope": "Unedited viewport screenshot of the same actual function_v3 analysis.",
+      "copied_without_changes": false,
+      "new_application_run": true,
+      "visual_reviewed_on": "2026-12-08",
+      "related_evidence": "projects/evidence/rfp-ui-demo.json"
+    },
+    {
+      "path": "assets/rfp-review-demo.pdf",
+      "sha256": "b4dca80841349eabb0192c16c66d3960d707dde4d5f292a016fbc10d4659d04f",
+      "bytes": 61068,
+      "source": "enterprise-work-assistant@4eaf5906b09aae1889c7232327dae572ec2d9ff3/examples/rfp-review-demo.pdf",
+      "scope": "Synthetic input PDF copied without changes.",
+      "copied_without_changes": true,
+      "new_application_run": false,
+      "visual_reviewed_on": "2026-12-08",
+      "related_evidence": "projects/evidence/rfp-ui-demo.json"
     }
   ],
   "updated_on": "2026-12-08"

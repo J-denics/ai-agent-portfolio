@@ -22,9 +22,9 @@ Java·Spring 기반 공공 시스템에서 외부 API 연계, 배치 자동화, 
 | 프로젝트 | 소개·설계 | 실행 방법 | 시연·결과 자료 |
 | --- | --- | --- | --- |
 | **장마감 — 주식 Agent** | [문제·역할·구조·검증 결과](projects/korean-stock-ai.md) | [모델 준비·앱 실행·테스트](code/korean-stock-agent/README.md) | [RSI·거래량 실제 시연 화면](assets/README.md#stock-agent-demo) |
-| **Enterprise Work Assistant — RFP** | [문제·역할·추론 개선](projects/enterprise-work-assistant.md) | [웹 화면 실행](https://github.com/J-denics/enterprise-work-assistant/blob/1cd0c9bb036e096723e9e9a0b6b4c2d6b071db43/guide_app.md) · [모델 추론 실행](https://github.com/J-denics/enterprise-work-assistant/blob/1cd0c9bb036e096723e9e9a0b6b4c2d6b071db43/guide_inference.md) | [아키텍처·추론 시간 그래프](assets/README.md#rfp-results) |
+| **Enterprise Work Assistant — RFP** | [문제·역할·추론 개선](projects/enterprise-work-assistant.md) | [모델 준비·앱 실행·시연 순서](projects/rfp-demo.md#실행-방법) | [실제 분석 화면 4장·결과 JSON](projects/rfp-demo.md) · [최신 검증과 한계](projects/rfp-validation.md) |
 
-주식 Agent는 실제 실행 화면을 제공합니다. RFP는 설계도와 실험 결과를 제공하며, 실제 실행 시연은 아직 포함하지 않았습니다.
+두 프로젝트 모두 실제 실행 화면을 제공합니다. RFP는 공개용 가상 문서를 사용했으며, 시연 결과와 별도의 품질 검증 결과를 구분했습니다.
 
 ### 장마감 — 국내 주식 리서치 Agent
 
@@ -50,11 +50,14 @@ Java·Spring 기반 공공 시스템에서 외부 API 연계, 배치 자동화, 
 제안요청서에서 요구사항을 추출하고, 중복·유사 관계를 분류해 원문 근거와 함께 그룹화·요약하는 서비스입니다.
 
 - **역할:** 기획, 아키텍처 설계, 백엔드 구현과 추론 개선 실험을 담당했습니다.
-- **설계:** 그룹화에 필요한 관계 라벨을 확정하면 생성을 종료하고, 그룹 요약은 원문을 사용해 별도로 생성했습니다. LoRA 병합 가속에는 기본 가중치의 정확한 복원 절차를 적용했습니다.
-- **결과:** 반복 비교용 **18쌍 전체 추론 시간 51.429초 → 3.376초**, 판정과 Macro F1 0.9218 유지. 상세 생성 1회와 빠른 판정 3회 중앙값의 비교이며 모델 로딩·준비 실행·그룹 요약은 제외했습니다.
-- **판단:** 속도와 판정 변화를 함께 검토하고, 효과가 일관되지 않은 종료 검사 최적화는 채택하지 않았습니다.
+- **후속 개선:** AI 개발 도구와 협업해 그룹 요약·판정 이유·원문을 나누어 보여주는 검토 UI를 보완했습니다. 같은 기능·조건인지 먼저 비교하고, 양방향 검토와 시간 표현 비교를 추가했습니다. 가중치를 재학습한 변경은 아닙니다.
+- **실제 시연:** 가상 RFP 6건을 추출해 15쌍을 비교했습니다. 로그인 인증과 접속 이력을 서로 다른 그룹으로 나누고, 로그인 두 문장의 중복 판정과 근거를 원문과 함께 보여줍니다.
+- **최신 검증:** 새 합성 30쌍에서 기대 라벨 일치 **정방향 26/30·역방향 24/30**. ‘미만/이내’ 중복 오탐 등이 남아 **내부 품질 기준은 미충족**이며, 원문 대조를 전제로 한 검토 보조 도구입니다. [평가 조건·남은 오류](projects/rfp-validation.md)
+- **과거 속도 개선:** 반복 비교용 18쌍에서 라벨 조기 종료로 **51.429초 → 3.376초**, 판정과 Macro F1 0.9218 유지. 상세 생성 1회와 빠른 판정 3회 중앙값 비교로 로딩·준비 실행·그룹 요약은 제외했습니다. 최신 품질 개선 모드의 성능 수치와는 구분합니다.
 
-코드·검증 자료: [RFP 소스 코드](https://github.com/J-denics/enterprise-work-assistant/tree/1cd0c9bb036e096723e9e9a0b6b4c2d6b071db43) · [추론 실험 조건과 근거](projects/rfp-inference-evidence.md)
+![로그인 두 문장의 중복 판정과 모델 근거를 원문으로 대조하는 실제 화면](assets/rfp-03-login-duplicate.jpg)
+
+[4단계 실제 시연·실행 방법](projects/rfp-demo.md) · [현재 시연 코드](https://github.com/J-denics/enterprise-work-assistant/tree/4eaf5906b09aae1889c7232327dae572ec2d9ff3) · [과거 추론 실험 근거](projects/rfp-inference-evidence.md)
 
 ## 경력과 학습
 

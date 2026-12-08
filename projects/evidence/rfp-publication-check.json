@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-08",
+  "local_relative_links_checked": 99,
+  "broken_links": 0,
+  "asset_hashes_verified": 12,
+  "changed_files_json_and_sensitive_pattern_check": "passed",
+  "screenshots_visually_reviewed": 4,
+  "diff_check": "passed",
+  "actual_demo": "projects/evidence/rfp-ui-demo.json",
+  "quality_report": "projects/rfp-validation.md",
+  "rfp_source_history_scan": {
+    "local_commits": 6,
+    "unique_text_blobs": 92,
+    "private_path_or_secret_pattern_findings": 0
+  },
+  "regression_tests": "No application source changed for portfolio packaging. Prior frozen-code validation recorded 195 passed.",
+  "publication_status": "local_checks_complete",
+  "notion_saved": false
+}
