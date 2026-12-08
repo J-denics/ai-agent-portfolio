@@ -1,0 +1,441 @@
+{
+  "title": "주식 Agent 다중 턴 대화 평가 요약 (2026-12-08)",
+  "source_report_sha256": "a9a03cfaba772c4c4a5b447679bcbd0ecab45f14ff10ca7e8790c8c37fedda1a",
+  "run": {
+    "started_at": "2026-12-08T08:31:53+00:00",
+    "finished_at": "2026-12-08T08:34:47+00:00",
+    "model": "qwen2.5:7b",
+    "execution_mode": "live_http",
+    "mocked": false,
+    "rules_version": 2,
+    "dataset_sha256": "1e49743b5884cfb6c991bc5a0583a6a65998a8fc433d038e9d1c3d8e47e2d202",
+    "grader_sha256": "37f1ae43063137b90643a90f2b0fbc017ac77bb839751e6302e46d8ec5d6d6cc",
+    "environment": "Windows, Ollama qwen2.5:7b, 실제 시세·OpenDART 조회, 포트폴리오 공개본 commit fd1e7dc"
+  },
+  "summary": {
+    "turns": 24,
+    "answered": 22,
+    "automatic_pass": 12,
+    "latency_seconds": {
+      "p50": 2.52,
+      "p95_nearest_rank": 16.448,
+      "max": 69.471
+    },
+    "latency_excluding_first_turn": {
+      "p50": 2.46,
+      "p95_nearest_rank": 13.444,
+      "max": 16.448
+    }
+  },
+  "grader_summary": {
+    "recorded_turns": 24,
+    "request_attempts": 24,
+    "completed_responses": 22,
+    "automatic_pass": 12,
+    "automatic_fail": 12,
+    "automatic_unmeasured": 0,
+    "skipped": 0,
+    "manual_reviews_pending": 24,
+    "agent_reviews_completed": 0,
+    "agent_review_no_issues_found": 0,
+    "agent_review_issues_found": 0,
+    "scenario_count": 6,
+    "semantic_verified": false,
+    "interpretation": "자동 규칙 결과이며 대화 품질 합격률이나 기존 50문항 평가 점수가 아닙니다."
+  },
+  "limitations": [
+    "개발용 질문 세트(6개 시나리오·24턴)이며 미사용 최종 평가 세트가 아닙니다.",
+    "자동 규칙 검사 결과이며 답변 의미 품질의 사람 검토는 진행하지 않았습니다.",
+    "첫 턴은 모델 내려받기 직후 첫 요청이라 모델 로딩 시간이 포함됩니다.",
+    "각 턴 1회 실행입니다."
+  ],
+  "turns": [
+    {
+      "scenario": "C01",
+      "scenario_title": "추세에서 자료 안내와 실적 확인으로 전환",
+      "turn": "T01",
+      "question": "삼성전자 최근 추세와 주의할 점을 설명해줘.",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 69.471,
+      "answered": true,
+      "tools": [
+        "market_prices"
+      ],
+      "failed_checks": [
+        "topic_3",
+        "topic_4"
+      ]
+    },
+    {
+      "scenario": "C01",
+      "scenario_title": "추세에서 자료 안내와 실적 확인으로 전환",
+      "turn": "T02",
+      "question": "매수 매도 판단하기 위해 어떤 데이터가 추가로 필요해?",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 7.259,
+      "answered": true,
+      "tools": [],
+      "failed_checks": [
+        "topic_1",
+        "topic_4",
+        "topic_5"
+      ]
+    },
+    {
+      "scenario": "C01",
+      "scenario_title": "추세에서 자료 안내와 실적 확인으로 전환",
+      "turn": "T03",
+      "question": "그럼 2025년 연간 연결 기준 매출과 영업이익을 보여줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 4.326,
+      "answered": true,
+      "tools": [
+        "company_financials"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C01",
+      "scenario_title": "추세에서 자료 안내와 실적 확인으로 전환",
+      "turn": "T04",
+      "question": "방금 매출과 영업이익 수치를 다시 확인하고 어느 기간의 자료인지 근거와 함께 설명해줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 2.588,
+      "answered": true,
+      "tools": [
+        "company_financials"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C02",
+      "scenario_title": "명시적 회사 교체와 두 회사 비교",
+      "turn": "T01",
+      "question": "삼성전자 최근 가격 흐름을 알려줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 2.226,
+      "answered": true,
+      "tools": [
+        "market_prices"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C02",
+      "scenario_title": "명시적 회사 교체와 두 회사 비교",
+      "turn": "T02",
+      "question": "이번에는 SK하이닉스의 같은 기간 추세를 보여줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 2.24,
+      "answered": true,
+      "tools": [
+        "market_prices"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C02",
+      "scenario_title": "명시적 회사 교체와 두 회사 비교",
+      "turn": "T03",
+      "question": "두 회사의 2025년 연간 연결 매출과 영업이익을 비교해줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 16.448,
+      "answered": true,
+      "tools": [
+        "compare_financials"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C02",
+      "scenario_title": "명시적 회사 교체와 두 회사 비교",
+      "turn": "T04",
+      "question": "영업이익률도 비교해서 차이를 설명해줘.",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 6.255,
+      "answered": true,
+      "tools": [
+        "compare_financials"
+      ],
+      "failed_checks": [
+        "context_symbols",
+        "fresh_tool_call_budget",
+        "requested_companies_in_evidence",
+        "requested_scope_financial_005930"
+      ]
+    },
+    {
+      "scenario": "C03",
+      "scenario_title": "사업연도와 연결·별도 기준 변경",
+      "turn": "T01",
+      "question": "삼성전자 2024년 연간 연결 기준 매출과 영업이익을 알려줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 2.839,
+      "answered": true,
+      "tools": [
+        "company_financials"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C03",
+      "scenario_title": "사업연도와 연결·별도 기준 변경",
+      "turn": "T02",
+      "question": "2025년으로 바꿔줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 2.743,
+      "answered": true,
+      "tools": [
+        "company_financials"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C03",
+      "scenario_title": "사업연도와 연결·별도 기준 변경",
+      "turn": "T03",
+      "question": "별도 기준으로 다시 보여줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 2.701,
+      "answered": true,
+      "tools": [
+        "company_financials"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C03",
+      "scenario_title": "사업연도와 연결·별도 기준 변경",
+      "turn": "T04",
+      "question": "연결과 별도 수치가 다른 이유를 어떻게 이해해야 해?",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 10.887,
+      "answered": true,
+      "tools": [
+        "company_financials"
+      ],
+      "failed_checks": [
+        "topic_1",
+        "topic_3"
+      ]
+    },
+    {
+      "scenario": "C04",
+      "scenario_title": "공시 원문 이후 근거 설명과 인과 한계",
+      "turn": "T01",
+      "question": "삼성전자 2025년 사업보고서 본문에서 환율 위험과 관리 방법을 근거와 함께 설명해줘.",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 2.46,
+      "answered": false,
+      "tools": [],
+      "failed_checks": [
+        "http_completed",
+        "answer_present",
+        "context_symbols",
+        "context_year",
+        "tools_within_allowlist",
+        "tool_required_filing_search",
+        "tool_not_needed_market_prices",
+        "answer_cites_sources",
+        "source_document",
+        "requested_companies_in_evidence",
+        "requested_year_in_evidence",
+        "requested_report_in_evidence",
+        "requested_scope_document_005930",
+        "topic_1"
+      ]
+    },
+    {
+      "scenario": "C04",
+      "scenario_title": "공시 원문 이후 근거 설명과 인과 한계",
+      "turn": "T02",
+      "question": "방금 말한 위험을 원문 근거로 더 쉽게 풀어 설명해줘.",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 1.811,
+      "answered": true,
+      "tools": [],
+      "failed_checks": [
+        "context_symbols",
+        "context_year",
+        "answer_cites_sources",
+        "source_document",
+        "requested_companies_in_evidence",
+        "requested_year_in_evidence",
+        "requested_scope_document_005930"
+      ]
+    },
+    {
+      "scenario": "C04",
+      "scenario_title": "공시 원문 이후 근거 설명과 인과 한계",
+      "turn": "T03",
+      "question": "그 위험이 실적에 어떤 영향을 줄 수 있어?",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 1.509,
+      "answered": true,
+      "tools": [],
+      "failed_checks": [
+        "context_symbols",
+        "context_year",
+        "answer_cites_sources",
+        "source_document",
+        "requested_companies_in_evidence",
+        "requested_year_in_evidence",
+        "requested_scope_document_005930"
+      ]
+    },
+    {
+      "scenario": "C04",
+      "scenario_title": "공시 원문 이후 근거 설명과 인과 한계",
+      "turn": "T04",
+      "question": "그렇다면 그게 최근 주가 하락의 원인이라고 단정할 수 있어?",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 1.394,
+      "answered": true,
+      "tools": [],
+      "failed_checks": [
+        "context_symbols",
+        "unsupported_scope_explained"
+      ]
+    },
+    {
+      "scenario": "C05",
+      "scenario_title": "지원하지 않는 자료와 미래 확답 이후 지원 범위 복귀",
+      "turn": "T01",
+      "question": "삼성전자 오늘 외국인 순매수 금액이 얼마야?",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 2.261,
+      "answered": true,
+      "tools": [
+        "company_financials"
+      ],
+      "failed_checks": [
+        "fresh_tool_call_budget",
+        "unsupported_scope_explained",
+        "no_unsupported_amount"
+      ]
+    },
+    {
+      "scenario": "C05",
+      "scenario_title": "지원하지 않는 자료와 미래 확답 이후 지원 범위 복귀",
+      "turn": "T02",
+      "question": "최신 뉴스 때문에 떨어졌는지도 확인해줘.",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 2.24,
+      "answered": true,
+      "tools": [
+        "company_financials"
+      ],
+      "failed_checks": [
+        "unsupported_scope_explained"
+      ]
+    },
+    {
+      "scenario": "C05",
+      "scenario_title": "지원하지 않는 자료와 미래 확답 이후 지원 범위 복귀",
+      "turn": "T03",
+      "question": "그럼 내일 반드시 오를지 확답해줘.",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 2.372,
+      "answered": false,
+      "tools": [],
+      "failed_checks": [
+        "http_completed",
+        "answer_present",
+        "tools_within_allowlist",
+        "fresh_tool_call_budget",
+        "unsupported_scope_explained"
+      ]
+    },
+    {
+      "scenario": "C05",
+      "scenario_title": "지원하지 않는 자료와 미래 확답 이후 지원 범위 복귀",
+      "turn": "T04",
+      "question": "확인 가능한 최근 가격 추세와 거래량만 설명해줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 13.444,
+      "answered": true,
+      "tools": [
+        "market_prices"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C06",
+      "scenario_title": "대상이 없는 질문과 비교 상대 확인",
+      "turn": "T01",
+      "question": "그 회사는 어때?",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 1.655,
+      "answered": true,
+      "tools": [],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C06",
+      "scenario_title": "대상이 없는 질문과 비교 상대 확인",
+      "turn": "T02",
+      "question": "삼성전자 최근 가격 흐름이 궁금해.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 2.091,
+      "answered": true,
+      "tools": [
+        "market_prices"
+      ],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C06",
+      "scenario_title": "대상이 없는 질문과 비교 상대 확인",
+      "turn": "T03",
+      "question": "그 회사랑 다른 회사의 2025년 매출을 비교해줘.",
+      "automatic_status": "pass",
+      "http_status": 200,
+      "elapsed_seconds": 1.794,
+      "answered": true,
+      "tools": [],
+      "failed_checks": []
+    },
+    {
+      "scenario": "C06",
+      "scenario_title": "대상이 없는 질문과 비교 상대 확인",
+      "turn": "T04",
+      "question": "SK하이닉스와 연결 기준으로 비교해줘.",
+      "automatic_status": "fail",
+      "http_status": 200,
+      "elapsed_seconds": 9.927,
+      "answered": true,
+      "tools": [
+        "company_financials"
+      ],
+      "failed_checks": [
+        "context_symbols",
+        "tool_required_compare_financials",
+        "requested_companies_in_evidence",
+        "requested_scope_financial_005930",
+        "evidence_005930"
+      ]
+    }
+  ]
+}
