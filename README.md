@@ -76,7 +76,7 @@
 
 - **외부 연계 안정화:** 타임아웃 설정, JSON 배열 병합·파싱 오류 등 실패 원인을 유형별로 나눠 예외 처리·로깅을 개선, API 호출 실패율 3% → 0.2%.
 - **대용량 통계 튜닝:** 5억 건 이상 Tibero 환경에서 실행 계획으로 Table Full Scan 원인을 찾아 복합 인덱스를 적용하고 데이터 가공을 화면 단으로 옮겨 통계 집계 30분 이상 → 3분 30초. 배치 병목도 함께 개선해 전체 통계 배치 3시간 이상 → 약 25분(80% 이상 단축).
-- **설계부터 구축까지:** 요구사항·API 명세·DB 설계·시험 시나리오 작성, 백엔드 API 56개 개발, WEB/WAS 구성.
+- **설계부터 구축까지:** 요구사항·API 명세·DB 설계·시험 시나리오 작성, 백엔드 API 개발, WEB/WAS 구성.
 
 이 경험은 Agent의 오류 유형별 복구, 구간별 시간 측정, 도구 스키마·평가 케이스 설계로 이어졌습니다. [백엔드 경력 상세](career/backend.md)
 
@@ -87,7 +87,7 @@
 | AI·LLM | Python, Ollama, Qwen2.5·Qwen3, Transformers, PEFT(LoRA·QLoRA), bitsandbytes, scikit-learn, Streamlit |
 | Agent 설계 | Tool Calling·인자 검증, 대화 상태 관리, 오류 복구·재시도, RAG(BM25 검색·인용 검증), 회귀·대화 평가 |
 | 백엔드 | Java, Spring·Spring Boot, Spring Batch, 전자정부표준프레임워크, REST API |
-| 데이터·인프라 | SQL 튜닝, Tibero, Oracle, MySQL, Linux, WEB/WAS |
+| 데이터·인프라 | SQL 튜닝, Tibero, Oracle, MySQL, PostgreSQL, Linux, WEB/WAS |
 
 ## 학습
 
